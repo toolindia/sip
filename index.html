@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22K Gold SIP & Rupee Cost Averaging - 9:16 Animated Reel</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --gold-primary: #fbbf24;
+            --gold-light: #fef3c7;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .workspace {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* 9:16 Canvas Container */
+        .canvas-wrapper {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(251, 191, 36, 0.3);
+            background: #090d16;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            background: var(--panel-bg);
+            padding: 24px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .speed-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .speed-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .speed-btn:hover {
+            background: rgba(251, 191, 36, 0.15);
+            border-color: var(--gold-primary);
+        }
+
+        .speed-btn.active {
+            background: var(--gold-primary);
+            color: #090d16;
+            border-color: var(--gold-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #090d16;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+        }
+
+        .status-box {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-align: center;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>22K Gold SIP Explainer (9:16 Reel)</h1>
+        <p>Automated Chart Animation • Custom Speed • Direct Video Export</p>
+    </header>
+
+    <div class="workspace">
+        <!-- 9:16 High-Resolution Canvas (1080x1920 internal, scaled to 360x640 preview) -->
+        <div class="canvas-wrapper">
+            <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <div class="control-group">
+                <label>1. Animation Speed</label>
+                <div class="speed-buttons" id="speedControls">
+                    <button class="speed-btn" data-speed="0.5">0.5x</button>
+                    <button class="speed-btn active" data-speed="1">1.0x</button>
+                    <button class="speed-btn" data-speed="1.5">1.5x</button>
+                    <button class="speed-btn" data-speed="2">2.0x</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>2. Optional: Current 22K Rate (₹ / 10g)</label>
+                <div class="input-row">
+                    <input type="number" id="currentRateInput" placeholder="e.g. 145000 (Leave blank for '-')" value="145000">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>3. Playback & Export</label>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="replayBtn">↻ Replay Animation</button>
+                    <button class="btn btn-download" id="recordBtn">⬇ Record & Download Video</button>
+                </div>
+            </div>
+
+            <div class="status-box" id="statusText">Ready • Playing at 1.0x speed</div>
+
+            <p class="note">
+                <strong>GitHub Deployment:</strong> Rename this file to <code>index.html</code> and upload it to any GitHub repository with GitHub Pages enabled.<br><br>
+                <strong>Video Export Note:</strong> Exports high-res 1080×1920 video directly in your browser (MP4/WebM depending on browser support) at your exact selected speed.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('reelCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusText = document.getElementById('statusText');
+        const replayBtn = document.getElementById('replayBtn');
+        const recordBtn = document.getElementById('recordBtn');
+        const currentRateInput = document.getElementById('currentRateInput');
+        const speedBtns = document.querySelectorAll('.speed-btn');
+
+        // Exact data from the uploaded chart
+        const goldData = [
+            { step: 1,  rate: 141450, amt: 10000, totalAmt: 10000,  wt: 0.7070, totalWt: 0.7070, note: "Month 1: ₹10,000 buys 0.7070g at ₹1,41,450/10g" },
+            { step: 2,  rate: 141450, amt: 10000, totalAmt: 20000,  wt: 0.7070, totalWt: 1.4139, note: "Month 2: Same rate adds another 0.7070g" },
+            { step: 3,  rate: 149750, amt: 10000, totalAmt: 30000,  wt: 0.6678, totalWt: 2.0817, note: "Month 3: Rate peaks (₹1.49L) → fewer grams bought" },
+            { step: 4,  rate: 138250, amt: 10000, totalAmt: 40000,  wt: 0.7233, totalWt: 2.8050, note: "Month 4: Price dips → more gold accumulated!" },
+            { step: 5,  rate: 138350, amt: 10000, totalAmt: 50000,  wt: 0.7228, totalWt: 3.5278, note: "Month 5: Steady accumulation crosses 3.5 grams" },
+            { step: 6,  rate: 146550, amt: 10000, totalAmt: 60000,  wt: 0.6824, totalWt: 4.2102, note: "Month 6: ₹60,000 invested, 4.21g secured" },
+            { step: 7,  rate: 134550, amt: 10000, totalAmt: 70000,  wt: 0.7432, totalWt: 4.9534, note: "Month 7: Big dip to ₹1.34L boosts weight to 0.7432g" },
+            { step: 8,  rate: 137850, amt: 10000, totalAmt: 80000,  wt: 0.7254, totalWt: 5.6788, note: "Month 8: Rupee Cost Averaging protects your capital" },
+            { step: 9,  rate: 141350, amt: 10000, totalAmt: 90000,  wt: 0.7075, totalWt: 6.3863, note: "Month 9: ₹90,000 total invested" },
+            { step: 10, rate: 138650, amt: 10000, totalAmt: 100000, wt: 0.7212, totalWt: 7.1075, note: "Month 10: Crosses ₹1,00,000 & 7.1 grams!" },
+            { step: 11, rate: 114250, amt: 10000, totalAmt: 110000, wt: 0.8753, totalWt: 7.9828, note: "Month 11: Sharp crash to ₹1.14L buys 0.8753g!" }
+        ];
+
+        const SUMMARY_TOTAL_AMT = 110000;
+        const SUMMARY_AVG_RATE = 137796;
+        const SUMMARY_TOTAL_WT = 7.9828;
+
+        // Animation State
+        let speedMultiplier = 1.0;
+        let elapsed = 0; // virtual seconds
+        let lastTimestamp = null;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        // Timeline configuration (in base seconds at 1x speed)
+        const INTRO_DURATION = 1.2;
+        const ROW_INTERVAL = 1.15; // Time per row reveal + explanation
+        const SUMMARY_START = INTRO_DURATION + (goldData.length * ROW_INTERVAL);
+        const OUTRO_HOLD = 3.5;
+        const TOTAL_DURATION = SUMMARY_START + OUTRO_HOLD;
+
+        // Helper: Format Indian Currency
+        function formatINR(num) {
+            return num.toLocaleString('en-IN');
+        }
+
+        // Helper: Rounded Rectangle
+        function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) {
+                ctx.fillStyle = fill;
+                ctx.fill();
+            }
+            if (stroke) {
+                ctx.strokeStyle = stroke;
+                ctx.stroke();
+            }
+        }
+
+        // Main Render Loop (1080 x 1920)
+        function drawFrame(t) {
+            const W = canvas.width;
+            const H = canvas.height;
+
+            // 1. Background Gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#090d16');
+            bgGrad.addColorStop(0.5, '#111827');
+            bgGrad.addColorStop(1, '#090d16');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle Decorative Gold Glow
+            const glow = ctx.createRadialGradient(W / 2, 220, 50, W / 2, 220, 600);
+            glow.addColorStop(0, 'rgba(251, 191, 36, 0.14)');
+            glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Header Section
+            const headerAlpha = Math.min(1, t / 0.8);
+            ctx.save();
+            ctx.globalAlpha = headerAlpha;
+
+            // Badge
+            roundRect(ctx, W / 2 - 210, 65, 420, 48, 24, 'rgba(251, 191, 36, 0.15)', 'rgba(251, 191, 36, 0.4)');
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 24px "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SMART GOLD ACCUMULATION', W / 2, 97);
+
+            // Main Title
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 54px "Segoe UI", sans-serif';
+            ctx.fillText('22K Gold SIP Analysis', W / 2, 175);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '500 30px "Segoe UI", sans-serif';
+            ctx.fillText('How ₹10,000/month beats market volatility', W / 2, 222);
+            ctx.restore();
+
+            // 3. Dynamic Explainer Banner (Live Narration Box)
+            let bannerTitle = "Starting Gold SIP Journey...";
+            let bannerSub = "Investing ₹10,000 consistently across 11 intervals";
+            let activeRowIndex = -1;
+
+            if (t >= INTRO_DURATION && t < SUMMARY_START) {
+                activeRowIndex = Math.min(goldData.length - 1, Math.floor((t - INTRO_DURATION) / ROW_INTERVAL));
+                const item = goldData[activeRowIndex];
+                bannerTitle = `Installment #${item.step} • Total Gold: ${item.totalWt.toFixed(4)} gm`;
+                bannerSub = item.note;
+            } else if (t >= SUMMARY_START) {
+                activeRowIndex = goldData.length - 1;
+                bannerTitle = "Result: Average Rate ₹1,37,796 / 10g";
+                bannerSub = "Buying dips lowered average cost & built 7.9828 gm of 22K Gold!";
+            }
+
+            roundRect(ctx, 50, 265, W - 100, 135, 20, 'rgba(30, 41, 59, 0.9)', 'rgba(251, 191, 36, 0.45)');
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 30px "Segoe UI", sans-serif';
+            ctx.fillText(bannerTitle, 85, 320);
+
+            ctx.fillStyle = '#f1f5f9';
+            ctx.font = '500 27px "Segoe UI", sans-serif';
+            ctx.fillText(bannerSub, 85, 368);
+
+            // 4. Table Headers
+            const tableX = 50;
+            const tableY = 435;
+            const tableW = W - 100;
+            const rowH = 74;
+
+            // Column X centers
+            const cols = [
+                { label: '#',           x: tableX + 45 },
+                { label: '22K / 10g',   x: tableX + 195 },
+                { label: 'Amt.',        x: tableX + 380 },
+                { label: 'Total Amt',   x: tableX + 555 },
+                { label: 'Gold Wt',     x: tableX + 730 },
+                { label: 'Total Wt',    x: tableX + 900 }
+            ];
+
+            roundRect(ctx, tableX, tableY, tableW, 68, 12, '#1e293b', 'rgba(255,255,255,0.15)');
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 25px "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            cols.forEach(c => ctx.fillText(c.label, c.x, tableY + 43));
+
+            // 5. Animated Table Rows
+            goldData.forEach((row, idx) => {
+                const rowStartTime = INTRO_DURATION + idx * ROW_INTERVAL;
+                if (t < rowStartTime) return;
+
+                const progress = Math.min(1, (t - rowStartTime) / 0.35);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const y = tableY + 78 + idx * rowH;
+                const isCurrent = (idx === activeRowIndex && t < SUMMARY_START);
+                const isHighlightDip = (row.rate === 114250 || row.rate === 134550);
+
+                ctx.save();
+                ctx.globalAlpha = ease;
+                ctx.translate(0, (1 - ease) * 18);
+
+                // Row Background
+                let rowBg = idx % 2 === 0 ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.02)';
+                let rowStroke = 'rgba(255, 255, 255, 0.06)';
+
+                if (isCurrent) {
+                    rowBg = 'rgba(251, 191, 36, 0.22)';
+                    rowStroke = '#fbbf24';
+                } else if (isHighlightDip && t >= SUMMARY_START) {
+                    rowBg = 'rgba(16, 185, 129, 0.15)';
+                    rowStroke = 'rgba(16, 185, 129, 0.4)';
+                }
+
+                roundRect(ctx, tableX, y, tableW, rowH - 8, 10, rowBg, rowStroke);
+
+                ctx.font = isCurrent ? 'bold 26px "Segoe UI", sans-serif' : '600 25px "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+
+                // # Step
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(row.step, cols[0].x, y + 42);
+
+                // 22K Rate
+                ctx.fillStyle = isHighlightDip ? '#34d399' : '#fef3c7';
+                ctx.fillText(formatINR(row.rate), cols[1].x, y + 42);
+
+                // Amt
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText(formatINR(row.amt), cols[2].x, y + 42);
+
+                // Total Amt
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillText(formatINR(row.totalAmt), cols[3].x, y + 42);
+
+                // Gold Wt
+                ctx.fillStyle = isHighlightDip ? '#34d399' : '#ffffff';
+                ctx.fillText(row.wt.toFixed(4), cols[4].x, y + 42);
+
+                // Total Gold Wt (Highlighted Peach/Gold Pill)
+                roundRect(ctx, cols[5].x - 75, y + 10, 150, 46, 8, 'rgba(251, 191, 36, 0.16)', null);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 25px "Segoe UI", sans-serif';
+                ctx.fillText(row.totalWt.toFixed(4) + 'g', cols[5].x, y + 42);
+
+                ctx.restore();
+            });
+
+            // 6. Summary & Current Value Card (Reveals after Row 11)
+            if (t >= SUMMARY_START) {
+                const sumProgress = Math.min(1, (t - SUMMARY_START) / 0.6);
+                const easeSum = 1 - Math.pow(1 - sumProgress, 3);
+                const cardY = 1350;
+
+                ctx.save();
+                ctx.globalAlpha = easeSum;
+                ctx.translate(0, (1 - easeSum) * 30);
+
+                roundRect(ctx, 50, cardY, W - 100, 440, 24, '#1e293b', '#fbbf24');
+
+                // Card Title
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 32px "Segoe UI", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('PORTFOLIO SUMMARY', W / 2, cardY + 55);
+
+                // Divider
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(90, cardY + 78);
+                ctx.lineTo(W - 90, cardY + 78);
+                ctx.stroke();
+
+                // 3 Key Metrics Row
+                const metricY = cardY + 145;
+                
+                // Metric 1: Total Invested
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 24px "Segoe UI", sans-serif';
+                ctx.fillText('Total Invested', 230, metricY);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 38px "Segoe UI", sans-serif';
+                ctx.fillText('₹1,10,000', 230, metricY + 50);
+
+                // Metric 2: Average 22K Rate
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 24px "Segoe UI", sans-serif';
+                ctx.fillText('Average 22K Rate', 540, metricY);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 38px "Segoe UI", sans-serif';
+                ctx.fillText('₹1,37,796', 540, metricY + 50);
+
+                // Metric 3: Total Gold Weight
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 24px "Segoe UI", sans-serif';
+                ctx.fillText('Total Gold Wt.', 850, metricY);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 38px "Segoe UI", sans-serif';
+                ctx.fillText('7.9828 gm', 850, metricY + 50);
+
+                // Bottom Valuation Box (Matches "Current 22k Rate" & "Amt." in your image)
+                const rateVal = parseFloat(currentRateInput.value);
+                const hasRate = !isNaN(rateVal) && rateVal > 0;
+                const currentValuation = hasRate ? Math.round((rateVal / 10) * SUMMARY_TOTAL_WT) : null;
+                const profit = hasRate ? (currentValuation - SUMMARY_TOTAL_AMT) : null;
+
+                roundRect(ctx, 90, cardY + 235, W - 180, 165, 16, 'rgba(9, 13, 22, 0.75)', 'rgba(255,255,255,0.12)');
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 26px "Segoe UI", sans-serif';
+                ctx.fillText('Current 22K Rate (10g):', 125, cardY + 295);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#fef3c7';
+                ctx.font = 'bold 30px "Segoe UI", sans-serif';
+                ctx.fillText(hasRate ? `₹${formatINR(rateVal)}` : '—', W - 125, cardY + 295);
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 30px "Segoe UI", sans-serif';
+                ctx.fillText('Current Value (Amt.):', 125, cardY + 360);
+
+                ctx.textAlign = 'right';
+                if (hasRate) {
+                    const sign = profit >= 0 ? '+' : '';
+                    ctx.fillStyle = profit >= 0 ? '#34d399' : '#f87171';
+                    ctx.font = 'bold 34px "Segoe UI", sans-serif';
+                    ctx.fillText(`₹${formatINR(currentValuation)} (${sign}₹${formatINR(profit)})`, W - 125, cardY + 360);
+                } else {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillText('—', W - 125, cardY + 360);
+                }
+
+                ctx.restore();
+            }
+
+            // 7. Bottom Progress Bar
+            const progressRatio = Math.min(1, t / TOTAL_DURATION);
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(0, H - 14, W, 14);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(0, H - 14, W * progressRatio, 14);
+        }
+
+        // Animation Frame Handler
+        function tick(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = (timestamp - lastTimestamp) / 1000;
+            lastTimestamp = timestamp;
+
+            elapsed += dt * speedMultiplier;
+
+            if (elapsed >= TOTAL_DURATION) {
+                elapsed = TOTAL_DURATION;
+                drawFrame(elapsed);
+
+                if (isRecording) {
+                    stopRecording();
+                }
+            } else {
+                drawFrame(elapsed);
+            }
+
+            requestAnimationFrame(tick);
+        }
+
+        // Speed Selection
+        speedBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (isRecording) return;
+                speedBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                speedMultiplier = parseFloat(btn.dataset.speed);
+                statusText.textContent = `Speed set to ${speedMultiplier}x`;
+            });
+        });
+
+        // Replay Button
+        replayBtn.addEventListener('click', () => {
+            if (isRecording) return;
+            elapsed = 0;
+            lastTimestamp = performance.now();
+            statusText.textContent = `Replaying at ${speedMultiplier}x speed...`;
+        });
+
+        // Re-render when Current Rate changes
+        currentRateInput.addEventListener('input', () => {
+            drawFrame(elapsed);
+        });
+
+        // Record & Download Video at Selected Speed
+        recordBtn.addEventListener('click', () => {
+            if (isRecording) return;
+
+            const stream = canvas.captureStream(60); // 60 FPS capture
+            let mimeType = 'video/mp4;codecs=avc1';
+            let fileExt = 'mp4';
+
+            if (!MediaRecorder.isTypeSupported(mimeType)) {
+                mimeType = 'video/webm;codecs=vp9';
+                fileExt = 'webm';
+            }
+            if (!MediaRecorder.isTypeSupported(mimeType)) {
+                mimeType = 'video/webm';
+                fileExt = 'webm';
+            }
+
+            try {
+                mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: mimeType,
+                    videoBitsPerSecond: 8000000 // 8 Mbps crisp quality
+                });
+            } catch (e) {
+                mediaRecorder = new MediaRecorder(stream);
+                fileExt = 'webm';
+            }
+
+            recordedChunks = [];
+            mediaRecorder.ondataavailable = (event) => {
+                if (event.data.size > 0) {
+                    recordedChunks.push(event.data);
+                }
+            };
+
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(recordedChunks, { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Gold_SIP_22K_${speedMultiplier}x.${fileExt}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                isRecording = false;
+                recordBtn.disabled = false;
+                replayBtn.disabled = false;
+                statusText.textContent = `✅ Downloaded Gold_SIP_22K_${speedMultiplier}x.${fileExt}!`;
+            };
+
+            // Start from 0 and record full pass at selected speed
+            isRecording = true;
+            recordBtn.disabled = true;
+            replayBtn.disabled = true;
+            elapsed = 0;
+            lastTimestamp = performance.now();
+            mediaRecorder.start();
+
+            const estSeconds = Math.ceil(TOTAL_DURATION / speedMultiplier);
+            statusText.textContent = `🔴 Recording 9:16 Video at ${speedMultiplier}x (~${estSeconds}s)...`;
+        });
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        }
+
+        // Start animation
+        requestAnimationFrame(tick);
+    </script>
+</body>
+</html>
