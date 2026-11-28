@@ -2,15 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suman Jewellers - Golden Rose Magic (GRMS) 9:16 Explainer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Suman Jewellers — GRMS 11-Month Gold Accumulation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #090d16;
-            --panel-bg: #1e293b;
-            --gold-primary: #fbbf24;
-            --gold-amber: #d97706;
-            --maroon: #800020;
+            --bg-primary: #070b14;
+            --bg-surface: #0d1424;
+            --bg-elevated: #131d33;
+            --border-subtle: rgba(251, 191, 36, 0.16);
+            --border-strong: rgba(251, 191, 36, 0.42);
+            --gold-400: #fbbf24;
+            --gold-500: #f59e0b;
+            --gold-200: #fde68a;
+            --maroon-900: #800020;
+            --maroon-700: #9f1239;
+            --emerald-400: #34d399;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
@@ -19,1008 +28,1504 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-dark);
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(128, 0, 32, 0.22), transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.14), transparent 45%);
             color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             min-height: 100vh;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
 
-        .brand-badge {
+        /* Top Enterprise Studio Header */
+        .studio-topbar {
+            background: rgba(13, 20, 36, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 24px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
         }
 
-        .brand-badge img {
-            width: 40px;
-            height: 40px;
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo-wrap {
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: #ffffff;
-            padding: 2px;
-            border: 2px solid var(--gold-primary);
+            border: 2px solid var(--gold-400);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(251, 191, 36, 0.25);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-wrap img {
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
 
-        header h1 {
-            font-size: 1.4rem;
-            color: var(--gold-primary);
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
+        .brand-title {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #ffffff;
         }
 
-        header p {
-            font-size: 0.85rem;
+        .brand-subtitle {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold-400);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold-200);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald-400);
+            box-shadow: 0 0 10px var(--emerald-400);
+        }
+
+        .status-dot.recording {
+            background: #ef4444;
+            box-shadow: 0 0 12px #ef4444;
+            animation: pulseRec 1s infinite;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+
+        /* Main Studio Layout */
+        .studio-workspace {
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 28px;
+            align-items: start;
+            flex: 1;
+        }
+
+        @media (max-width: 980px) {
+            .studio-workspace {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+        }
+
+        /* Left Stage: 9:16 Vertical Canvas Preview */
+        .preview-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 88px;
+        }
+
+        @media (max-width: 980px) {
+            .preview-column {
+                position: static;
+            }
+        }
+
+        .phone-bezel {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 9 / 16;
+            background: #050811;
+            border-radius: 26px;
+            padding: 10px;
+            border: 1px solid var(--border-strong);
+            box-shadow:
+                0 25px 60px -15px rgba(0, 0, 0, 0.85),
+                0 0 40px rgba(251, 191, 36, 0.12);
+            position: relative;
+        }
+
+        canvas#reelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            display: block;
+            background: #080d1a;
+        }
+
+        .canvas-caption-bar {
+            width: 100%;
+            max-width: 390px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #e2e8f0;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Right Stage: Controls & Data Inspector */
+        .controls-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-400);
+        }
+
+        .panel-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--gold-200);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        /* Speed & Audio Grid */
+        .control-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .control-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             color: var(--text-muted);
         }
 
-        .workspace {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 24px;
-            justify-content: center;
-            align-items: flex-start;
-            max-width: 1100px;
-            width: 100%;
-        }
-
-        /* 9:16 Canvas Container */
-        .canvas-wrapper {
-            position: relative;
-            width: 360px;
-            height: 640px;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(251, 191, 36, 0.45);
-            background: #090d16;
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        /* Controls Panel */
-        .controls-panel {
-            background: var(--panel-bg);
-            padding: 22px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 390px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(251, 191, 36, 0.15);
-        }
-
-        .control-group {
-            margin-bottom: 18px;
-        }
-
-        .control-group label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 8px;
-        }
-
-        .speed-buttons {
+        .speed-selector {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 6px;
+            background: var(--bg-primary);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .speed-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-main);
-            padding: 9px 0;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px 4px;
             border-radius: 8px;
             cursor: pointer;
-            font-weight: 700;
-            transition: all 0.2s;
+            transition: all 0.18s ease;
         }
 
         .speed-btn:hover {
-            background: rgba(251, 191, 36, 0.15);
-            border-color: var(--gold-primary);
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .speed-btn.active {
-            background: var(--gold-primary);
+            background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
             color: #090d16;
-            border-color: var(--gold-primary);
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
         }
 
-        .audio-toggles {
+        .toggle-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 8px;
         }
 
         .toggle-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-muted);
             padding: 10px 12px;
-            border-radius: 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 700;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
+            justify-content: space-between;
+            transition: all 0.18s ease;
         }
 
-        .toggle-btn.active {
-            background: rgba(16, 185, 129, 0.18);
-            border-color: #10b981;
-            color: #34d399;
+        .toggle-btn.on {
+            background: rgba(52, 211, 153, 0.1);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #ecfdf5;
         }
 
-        .action-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        .toggle-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .btn {
-            padding: 13px 18px;
+        .toggle-btn.on .toggle-tag {
+            background: var(--emerald-400);
+            color: #064e3b;
+        }
+
+        /* Inputs */
+        .studio-input {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 11px 14px;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .studio-input:focus {
+            border-color: var(--gold-400);
+        }
+
+        /* Primary Action Buttons */
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 540px) {
+            .action-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-primary {
             border: none;
-            border-radius: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: transform 0.15s, opacity 0.2s;
+            transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn:active {
+        .btn-primary:active {
             transform: scale(0.98);
         }
 
-        .btn:disabled {
-            opacity: 0.5;
+        .btn-primary:disabled {
+            opacity: 0.55;
             cursor: not-allowed;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #fbbf24, #d97706);
-            color: #090d16;
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, #800020, #a30029);
+        .btn-preview {
+            background: var(--bg-elevated);
             color: #ffffff;
-            border: 1px solid rgba(251, 191, 36, 0.45);
+            border: 1px solid var(--border-strong);
         }
 
-        .status-box {
-            margin-top: 14px;
-            padding: 11px;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.35);
-            font-size: 0.82rem;
-            color: var(--gold-primary);
-            text-align: center;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            line-height: 1.35;
+        .btn-preview:hover:not(:disabled) {
+            background: #1b2845;
         }
 
-        input[type="number"] {
+        .btn-export {
+            background: linear-gradient(135deg, #9f1239 0%, #800020 100%);
+            color: #ffffff;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 8px 24px rgba(128, 0, 32, 0.45);
+        }
+
+        .btn-export:hover:not(:disabled) {
+            filter: brightness(1.1);
+            box-shadow: 0 10px 28px rgba(159, 18, 57, 0.6);
+        }
+
+        /* Progress Bar */
+        .progress-track {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            background: rgba(0, 0, 0, 0.35);
-            color: white;
-            font-size: 0.95rem;
-            font-weight: 700;
-            font-family: monospace;
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .note {
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+            transition: width 0.25s ease;
+        }
+
+        /* Editable Chart Data Table */
+        .table-scroll {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table.ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        table.ledger-table th {
+            background: var(--bg-primary);
+            color: var(--gold-400);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table.ledger-table th:first-child,
+        table.ledger-table td:first-child {
+            text-align: center;
+        }
+
+        table.ledger-table td {
+            padding: 7px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: 'JetBrains Mono', monospace;
+            color: #e2e8f0;
+        }
+
+        table.ledger-table tr.active-row {
+            background: rgba(251, 191, 36, 0.14);
+        }
+
+        .cell-input {
+            background: rgba(7, 11, 20, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            color: #fde68a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            width: 92px;
+            text-align: right;
+        }
+
+        .cell-input:focus {
+            outline: none;
+            border-color: var(--gold-400);
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
             margin-top: 14px;
-            font-size: 0.76rem;
+        }
+
+        .kpi-box {
+            background: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             color: var(--text-muted);
-            line-height: 1.45;
+            margin-bottom: 4px;
+        }
+
+        .kpi-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--gold-400);
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="brand-badge">
-            <img src="https://i.pinimg.com/736x/de/1e/3c/de1e3cbb5a80e01aae5e2340602dc02c.jpg" alt="Suman Jewellers">
-            <h1>Suman Jewellers • GRMS Studio</h1>
+    <header class="studio-topbar">
+        <div class="brand-cluster">
+            <div class="brand-logo-wrap">
+                <img id="domLogoImg" src="https://i.pinimg.com/736x/de/1e/3c/de1e3cbb5a80e01aae5e2340602dc02c.jpg" alt="Suman Jewellers">
+            </div>
+            <div>
+                <div class="brand-title">SUMAN JEWELLERS</div>
+                <div class="brand-subtitle">Golden Rose Magic Scheme &bull; 9:16 Video Studio</div>
+            </div>
         </div>
-        <p>Golden Rose Magic Scheme (11 Months) • 9:16 Automated Chart, Voice &amp; Music</p>
+        <div class="status-pill">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">READY &bull; 1080x1920 HD</span>
+        </div>
     </header>
 
-    <div class="workspace">
-        <!-- 9:16 High-Resolution Canvas (1080x1920 internal, scaled to 360x640 preview) -->
-        <div class="canvas-wrapper">
-            <canvas id="reelCanvas" width="1080" height="1920"></canvas>
-        </div>
+    <main class="studio-workspace">
+        <!-- Left Column: 9:16 Canvas Stage -->
+        <section class="preview-column">
+            <div class="phone-bezel">
+                <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+            </div>
+            <div class="canvas-caption-bar">
+                <span id="liveSubtitleText">Click <strong>Preview Animation</strong> to watch or <strong>Download Video</strong> to export your 9:16 reel.</span>
+            </div>
+        </section>
 
-        <!-- Controls -->
-        <div class="controls-panel">
-            <div class="control-group">
-                <label>1. Animation &amp; Voice Speed</label>
-                <div class="speed-buttons" id="speedControls">
-                    <button class="speed-btn" data-speed="0.5">0.5x</button>
-                    <button class="speed-btn active" data-speed="1">1.0x</button>
-                    <button class="speed-btn" data-speed="1.5">1.5x</button>
-                    <button class="speed-btn" data-speed="2">2.0x</button>
+        <!-- Right Column: Controls & Chart Table -->
+        <section class="controls-column">
+            <!-- Playback & Export Studio Panel -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <span class="panel-title">Video Production &amp; Export Controls</span>
+                    <span class="panel-badge">GITHUB PAGES READY</span>
+                </div>
+
+                <div class="control-grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Playback &amp; Export Speed</label>
+                        <div class="speed-selector" id="speedGroup">
+                            <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+                            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Audio &amp; Narration</label>
+                        <div class="toggle-row">
+                            <button type="button" id="btnVoiceToggle" class="toggle-btn on" onclick="toggleVoice()">
+                                <span>Voiceover</span>
+                                <span class="toggle-tag" id="voiceTag">ON</span>
+                            </button>
+                            <button type="button" id="btnMusicToggle" class="toggle-btn on" onclick="toggleMusic()">
+                                <span>Royal Audio</span>
+                                <span class="toggle-tag" id="musicTag">ON</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="currentRateInput">Current 22K Market Rate (Optional)</label>
+                        <input type="number" id="currentRateInput" class="studio-input" placeholder="Leave blank for '-' or enter e.g. 145000" oninput="recalculateChart()">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="exportFormatSelect">Export Container Format</label>
+                        <select id="exportFormatSelect" class="studio-input">
+                            <option value="auto">Auto Best (.MP4 / .WEBM with Audio)</option>
+                            <option value="mp4">Force .MP4 Extension</option>
+                            <option value="webm">Force .WEBM Extension</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" id="btnPlayPreview" class="btn-primary btn-preview" onclick="startSequence(false)">
+                        <span>Preview Animation</span>
+                    </button>
+                    <button type="button" id="btnDownloadVideo" class="btn-primary btn-export" onclick="startSequence(true)">
+                        <span>Record &amp; Download Video</span>
+                    </button>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
                 </div>
             </div>
 
-            <div class="control-group">
-                <label>2. Explainer Voice &amp; Royal Music</label>
-                <div class="audio-toggles">
-                    <button type="button" class="toggle-btn active" id="toggleVoiceBtn">🗣️ Voiceover: ON</button>
-                    <button type="button" class="toggle-btn active" id="toggleMusicBtn">🎵 Music: ON</button>
+            <!-- Interactive Chart Data Panel -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <span class="panel-title">11-Month Gold Accumulation Ledger</span>
+                    <button type="button" onclick="resetDefaultRates()" style="background:none;border:1px solid rgba(251,191,36,0.3);color:#fbbf24;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;">Reset Chart Values</button>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>22K Rate / 10g</th>
+                                <th>Installment</th>
+                                <th>Total Paid</th>
+                                <th>Gold Wt.</th>
+                                <th>Cumulative Wt.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="kpi-strip">
+                    <div class="kpi-box">
+                        <div class="kpi-label">Total Invested</div>
+                        <div class="kpi-val" id="kpiTotalAmt">₹1,10,000</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Average 22K Rate</div>
+                        <div class="kpi-val" id="kpiAvgRate">₹1,37,796</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div class="kpi-label">Total 22K Gold</div>
+                        <div class="kpi-val" id="kpiTotalGold">7.9828 gm</div>
+                    </div>
                 </div>
             </div>
-
-            <div class="control-group">
-                <label>3. Current 22K Gold Rate (₹ / 10g)</label>
-                <input type="number" id="currentRateInput" placeholder="Leave blank for '-'" value="145000">
-            </div>
-
-            <div class="control-group">
-                <label>4. Playback &amp; Video Export</label>
-                <div class="action-buttons">
-                    <button class="btn btn-primary" id="replayBtn">▶ Play Full Explainer + Music</button>
-                    <button class="btn btn-download" id="recordBtn">⬇ Record &amp; Download 9:16 Video</button>
-                </div>
-            </div>
-
-            <div class="status-box" id="statusText">Click "Play Full Explainer + Music" or "Record &amp; Download"</div>
-
-            <p class="note">
-                <strong>GitHub Pages Ready:</strong> Rename this file to <code>index.html</code> and upload to GitHub.<br>
-                <strong>Full Video Export:</strong> Records all 11 months + final summary (~35 seconds at 1.0x) with embedded royal music!
-            </p>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <script>
-        const canvas = document.getElementById('reelCanvas');
-        const ctx = canvas.getContext('2d');
-        const statusText = document.getElementById('statusText');
-        const replayBtn = document.getElementById('replayBtn');
-        const recordBtn = document.getElementById('recordBtn');
-        const currentRateInput = document.getElementById('currentRateInput');
-        const speedBtns = document.querySelectorAll('.speed-btn');
-        const toggleVoiceBtn = document.getElementById('toggleVoiceBtn');
-        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
-
-        // Preload Suman Jewellers Official Banner & White Circular Logo (NO crossOrigin block on canvas)
-        const bannerImg = new Image();
-        bannerImg.src = "https://i.pinimg.com/736x/e0/2d/25/e02d25f6a4cfc5970b015b7a951fa722.jpg";
-        let bannerLoaded = false;
-        bannerImg.onload = () => { bannerLoaded = true; };
-
-        const brandLogo = new Image();
-        brandLogo.src = "https://i.pinimg.com/736x/de/1e/3c/de1e3cbb5a80e01aae5e2340602dc02c.jpg";
-        let logoLoaded = false;
-        brandLogo.onload = () => { logoLoaded = true; };
-
-        // Exact 11-Month GRMS Chart Data + Crisp Natural Voice Scripts
-        const goldData = [
-            { step: 1,  rate: 141450, amt: 10000, totalAmt: 10000,  wt: 0.7070, totalWt: 0.7070, note: "Month 1: ₹10,000 books 0.7070g 22K Gold at ₹1,41,450/10g", voice: "Month 1. Ten thousand rupees locks 0.7070 grams of 22 karat gold." },
-            { step: 2,  rate: 141450, amt: 10000, totalAmt: 20000,  wt: 0.7070, totalWt: 1.4139, note: "Month 2: Consistent rate locks in another 0.7070g", voice: "Month 2. Your total booked gold rises to 1.4139 grams." },
-            { step: 3,  rate: 149750, amt: 10000, totalAmt: 30000,  wt: 0.6678, totalWt: 2.0817, note: "Month 3: Rate peaks (₹1.49L) → 0.6678g booked safely", voice: "Month 3. Even at a higher market rate, you safely add 0.6678 grams." },
-            { step: 4,  rate: 138250, amt: 10000, totalAmt: 40000,  wt: 0.7233, totalWt: 2.8050, note: "Month 4: Market dips → higher weight (0.7233g) accumulated!", voice: "Month 4. Market dips, so you get more gold: 0.7233 grams." },
-            { step: 5,  rate: 138350, amt: 10000, totalAmt: 50000,  wt: 0.7228, totalWt: 3.5278, note: "Month 5: Total 22K Gold passes 3.52 grams", voice: "Month 5. Your passbook crosses 3.52 grams." },
-            { step: 6,  rate: 146550, amt: 10000, totalAmt: 60000,  wt: 0.6824, totalWt: 4.2102, note: "Month 6: ₹60,000 principal deposited → 4.2102g secured", voice: "Month 6. Sixty thousand deposited, 4.2102 grams secured." },
-            { step: 7,  rate: 134550, amt: 10000, totalAmt: 70000,  wt: 0.7432, totalWt: 4.9534, note: "Month 7: Rate drops to ₹1.34L → boosts gold to 0.7432g", voice: "Month 7. Another rate drop boosts your gold weight to 0.7432 grams." },
-            { step: 8,  rate: 137850, amt: 10000, totalAmt: 80000,  wt: 0.7254, totalWt: 5.6788, note: "Month 8: Monthly gold booking averages out price swings", voice: "Month 8. Monthly booking smooths out gold price fluctuations." },
-            { step: 9,  rate: 141350, amt: 10000, totalAmt: 90000,  wt: 0.7075, totalWt: 6.3863, note: "Month 9: ₹90,000 deposited → 6.3863g in your passbook", voice: "Month 9. 6.3863 grams accumulated." },
-            { step: 10, rate: 138650, amt: 10000, totalAmt: 100000, wt: 0.7212, totalWt: 7.1075, note: "Month 10: Crosses ₹1,00,000 principal & 7.10 grams!", voice: "Month 10. You cross one lakh rupees principal and 7.10 grams." },
-            { step: 11, rate: 114250, amt: 10000, totalAmt: 110000, wt: 0.8753, totalWt: 7.9828, note: "Month 11: Sharp dip to ₹1.14L locks massive 0.8753g!", voice: "Month 11. A sharp dip locks a massive 0.8753 grams!" }
+        // =========================================================================
+        // 1. EXACT CHART DATA & CALCULATIONS (MATCHING REFERENCE SHEET)
+        // =========================================================================
+        const DEFAULT_ROWS = [
+            { month: 1, rate: 141450, amount: 10000 },
+            { month: 2, rate: 141450, amount: 10000 },
+            { month: 3, rate: 149750, amount: 10000 },
+            { month: 4, rate: 138250, amount: 10000 },
+            { month: 5, rate: 138350, amount: 10000 },
+            { month: 6, rate: 146550, amount: 10000 },
+            { month: 7, rate: 134550, amount: 10000 },
+            { month: 8, rate: 137850, amount: 10000 },
+            { month: 9, rate: 141350, amount: 10000 },
+            { month: 10, rate: 138650, amount: 10000 },
+            { month: 11, rate: 114250, amount: 10000 }
         ];
 
-        const SUMMARY_TOTAL_AMT = 110000;
-        const SUMMARY_AVG_RATE = 137796;
-        const SUMMARY_TOTAL_WT = 7.9828;
+        let chartData = [];
+        let summaryStats = {
+            totalAmount: 110000,
+            totalGold: 7.9828,
+            avgRate: 137796,
+            currentRate: null,
+            currentValue: null
+        };
 
-        // Stage-based State Machine
-        // Stages: -1 (Intro), 0..10 (Months 1..11), 11 (Summary & Outro), 12 (Finished)
-        let speedMultiplier = 1.0;
-        let currentStage = 11; // Initial preview shows completed chart
-        let stageElapsed = 0;
-        let totalClock = 0;
-        let recordingSeconds = 0;
-        let lastTimestamp = null;
-        let isPlaying = false;
-        let isRecording = false;
+        function formatIndian(num) {
+            return Math.round(num).toLocaleString('en-IN');
+        }
 
-        // Voiceover tracking
+        function resetDefaultRates() {
+            chartData = DEFAULT_ROWS.map(r => ({ ...r }));
+            document.getElementById('currentRateInput').value = "";
+            recalculateChart();
+            renderStaticFrame();
+        }
+
+        function recalculateChart() {
+            let cumAmt = 0;
+            let cumGold = 0;
+            chartData.forEach(row => {
+                cumAmt += row.amount;
+                const goldWt = row.amount / (row.rate / 10);
+                cumGold += goldWt;
+                row.totalAmount = cumAmt;
+                row.goldWt = goldWt;
+                row.cumGoldWt = cumGold;
+            });
+
+            const avgRate = cumGold > 0 ? Math.round(cumAmt / (cumGold / 10)) : 0;
+            const curInput = parseFloat(document.getElementById('currentRateInput').value);
+            const hasCur = !isNaN(curInput) && curInput > 0;
+
+            summaryStats = {
+                totalAmount: cumAmt,
+                totalGold: cumGold,
+                avgRate: avgRate,
+                currentRate: hasCur ? curInput : null,
+                currentValue: hasCur ? Math.round(cumGold * (curInput / 10)) : null
+            };
+
+            document.getElementById('kpiTotalAmt').textContent = "₹" + formatIndian(cumAmt);
+            document.getElementById('kpiAvgRate').textContent = "₹" + formatIndian(avgRate);
+            document.getElementById('kpiTotalGold').textContent = cumGold.toFixed(4) + " gm";
+
+            renderLedgerTable(-1);
+        }
+
+        function renderLedgerTable(highlightIdx) {
+            const tbody = document.getElementById('ledgerTableBody');
+            tbody.innerHTML = chartData.map((r, idx) => `
+                <tr class="${idx === highlightIdx ? 'active-row' : ''}">
+                    <td><strong>M-${r.month}</strong></td>
+                    <td>
+                        <input type="number" class="cell-input" value="${r.rate}"
+                               onchange="updateRowRate(${idx}, this.value)">
+                    </td>
+                    <td>₹${formatIndian(r.amount)}</td>
+                    <td>₹${formatIndian(r.totalAmount)}</td>
+                    <td style="color:#34d399;">${r.goldWt.toFixed(4)}</td>
+                    <td style="color:#fbbf24;font-weight:800;">${r.cumGoldWt.toFixed(4)} gm</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateRowRate(index, newVal) {
+            const parsed = parseFloat(newVal);
+            if (!isNaN(parsed) && parsed > 1000) {
+                chartData[index].rate = parsed;
+                recalculateChart();
+                if (!isRunning) renderStaticFrame();
+            }
+        }
+
+        // =========================================================================
+        // 2. SAFE IMAGE LOADER (AVOIDS CORS TAINTING ON GITHUB PAGES)
+        // =========================================================================
+        const LOGO_URL = "https://i.pinimg.com/736x/de/1e/3c/de1e3cbb5a80e01aae5e2340602dc02c.jpg";
+        const BANNER_URL = "https://i.pinimg.com/736x/e0/2d/25/e02d25f6a4cfc5970b015b7a951fa722.jpg";
+
+        let logoImg = null;
+        let bannerImg = null;
+        let canvasTainted = false;
+
+        function loadBrandImages() {
+            const img1 = new Image();
+            img1.crossOrigin = "anonymous";
+            img1.onload = () => {
+                logoImg = img1;
+                if (!isRunning) renderStaticFrame();
+            };
+            img1.onerror = () => {
+                // Fallback without crossOrigin if server blocks CORS headers
+                const fallback1 = new Image();
+                fallback1.onload = () => {
+                    logoImg = fallback1;
+                    canvasTainted = true;
+                    if (!isRunning) renderStaticFrame();
+                };
+                fallback1.src = LOGO_URL;
+            };
+            img1.src = LOGO_URL;
+
+            const img2 = new Image();
+            img2.crossOrigin = "anonymous";
+            img2.onload = () => {
+                bannerImg = img2;
+                if (!isRunning) renderStaticFrame();
+            };
+            img2.onerror = () => {
+                const fallback2 = new Image();
+                fallback2.onload = () => {
+                    bannerImg = fallback2;
+                    canvasTainted = true;
+                    if (!isRunning) renderStaticFrame();
+                };
+                fallback2.src = BANNER_URL;
+            };
+            img2.src = BANNER_URL;
+        }
+
+        // =========================================================================
+        // 3. ROYAL AMBIENT SYNTHESIZER + MIXED AUDIO STREAM FOR RECORDING
+        // =========================================================================
         let voiceEnabled = true;
-        let isSpeaking = false;
-        let stageHasSpoken = false;
-        let currentUtterance = null;
-
-        // Web Audio Music Engine
         let musicEnabled = true;
+        let playbackSpeed = 1.0;
+
         let audioCtx = null;
-        let masterMusicGain = null;
+        let musicInterval = null;
         let audioDestNode = null;
-        let musicScheduler = null;
-        let musicBeat = 0;
+        let masterGainNode = null;
 
-        let mediaRecorder = null;
-        let recordedChunks = [];
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                playbackSpeed = parseFloat(btn.dataset.speed);
+            });
+        });
 
-        // =========================================================
-        // RICH AUDIBLE ROYAL AMBIENT MUSIC ENGINE (WEB AUDIO API)
-        // =========================================================
-        function ensureAudioReady() {
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById('btnVoiceToggle');
+            const tag = document.getElementById('voiceTag');
+            btn.classList.toggle('on', voiceEnabled);
+            tag.textContent = voiceEnabled ? 'ON' : 'OFF';
+            if (!voiceEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function toggleMusic() {
+            musicEnabled = !musicEnabled;
+            const btn = document.getElementById('btnMusicToggle');
+            const tag = document.getElementById('musicTag');
+            btn.classList.toggle('on', musicEnabled);
+            tag.textContent = musicEnabled ? 'ON' : 'OFF';
+            if (masterGainNode && audioCtx) {
+                masterGainNode.gain.setTargetAtTime(musicEnabled ? 0.24 : 0.0001, audioCtx.currentTime, 0.08);
+            }
+        }
+
+        function initAudioEngine() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContextClass();
-
-                masterMusicGain = audioCtx.createGain();
-                masterMusicGain.gain.value = musicEnabled ? 0.35 : 0;
-
-                masterMusicGain.connect(audioCtx.destination);
                 audioDestNode = audioCtx.createMediaStreamDestination();
-                masterMusicGain.connect(audioDestNode);
+                masterGainNode = audioCtx.createGain();
+                masterGainNode.gain.value = musicEnabled ? 0.24 : 0.0001;
+                masterGainNode.connect(audioCtx.destination);
+                masterGainNode.connect(audioDestNode);
             }
             if (audioCtx.state === 'suspended') {
                 audioCtx.resume();
             }
-            if (!musicScheduler) {
-                startMusicLoop();
-            }
         }
 
-        function playMusicalNote(freq, duration, volume, type = 'triangle') {
-            if (!audioCtx || !musicEnabled || !isPlaying) return;
-            const now = audioCtx.currentTime;
+        function startRoyalMusic() {
+            initAudioEngine();
+            stopRoyalMusic();
 
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(volume, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-            osc.connect(gain);
-            gain.connect(masterMusicGain);
-
-            osc.start(now);
-            osc.stop(now + duration + 0.05);
-        }
-
-        function startMusicLoop() {
-            const progression = [
-                { bass: 174.61, notes: [349.23, 440.00, 523.25, 659.25] }, // F Major7
-                { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88] }, // C Major7
-                { bass: 146.83, notes: [293.66, 349.23, 440.00, 523.25] }, // D Minor7
-                { bass: 116.54, notes: [233.08, 293.66, 349.23, 440.00] }  // Bb Major7
+            // Warm Royal Raag Yaman / Lydian Luxury Harp Progression
+            const scaleNotes = [
+                261.63, 329.63, 392.00, 493.88, 587.33,
+                293.66, 369.99, 440.00, 587.33, 659.25,
+                220.00, 329.63, 440.00, 523.25, 659.25,
+                196.00, 293.66, 392.00, 493.88, 587.33
             ];
+            let step = 0;
 
-            musicScheduler = setInterval(() => {
-                if (!isPlaying || !musicEnabled || currentStage >= 12) return;
+            const triggerPluck = () => {
+                if (!audioCtx || !masterGainNode) return;
+                const now = audioCtx.currentTime;
+                const freq = scaleNotes[step % scaleNotes.length];
 
-                const bar = Math.floor(musicBeat / 4) % progression.length;
-                const step = musicBeat % 4;
-                const chord = progression[bar];
+                // Primary Warm Sine Harp
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const noteGain = audioCtx.createGain();
 
-                if (step === 0) {
-                    playMusicalNote(chord.bass, 1.8, 0.35, 'sine');
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                const subGain = audioCtx.createGain();
+                subGain.gain.value = 0.18;
+
+                noteGain.gain.setValueAtTime(0.001, now);
+                noteGain.gain.exponentialRampToValueAtTime(0.32, now + 0.05);
+                noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+                osc1.connect(noteGain);
+                osc2.connect(subGain);
+                subGain.connect(noteGain);
+                noteGain.connect(masterGainNode);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 1.5);
+                osc2.stop(now + 1.5);
+
+                // Soft Bass Pad on every 5th beat
+                if (step % 5 === 0) {
+                    const bass = audioCtx.createOscillator();
+                    const bassGain = audioCtx.createGain();
+                    bass.type = 'sine';
+                    bass.frequency.setValueAtTime(freq / 2, now);
+                    bassGain.gain.setValueAtTime(0.001, now);
+                    bassGain.gain.exponentialRampToValueAtTime(0.28, now + 0.15);
+                    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+                    bass.connect(bassGain);
+                    bassGain.connect(masterGainNode);
+                    bass.start(now);
+                    bass.stop(now + 2.25);
                 }
-                playMusicalNote(chord.notes[step], 1.1, 0.25, 'triangle');
-                if (step === 2) {
-                    playMusicalNote(chord.notes[3] * 2, 0.9, 0.09, 'sine');
-                }
 
-                musicBeat++;
-            }, 460);
+                step++;
+            };
+
+            triggerPluck();
+            musicInterval = setInterval(triggerPluck, Math.round(480 / playbackSpeed));
         }
 
-        // =========================================================
-        // NON-CUTTING VOICEOVER ENGINE
-        // =========================================================
-        function speakStageLine(text) {
-            if (!voiceEnabled || !('speechSynthesis' in window)) {
-                isSpeaking = false;
-                return;
+        function stopRoyalMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
             }
+        }
 
+        function playToneCue(freq = 880) {
+            if (!audioCtx || !masterGainNode || !musicEnabled) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.12);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.connect(g);
+            g.connect(masterGainNode);
+            osc.start(now);
+            osc.stop(now + 0.28);
+        }
+
+        // =========================================================================
+        // 4. NON-BLOCKING VOICEOVER ENGINE (NEVER STALLS RECORDING)
+        // =========================================================================
+        function speakNarration(text) {
+            document.getElementById('liveSubtitleText').textContent = text;
+            if (!voiceEnabled || !('speechSynthesis' in window)) return;
             try {
                 window.speechSynthesis.cancel();
-                isSpeaking = true;
-
                 const utter = new SpeechSynthesisUtterance(text);
-                currentUtterance = utter;
-
-                const voices = window.speechSynthesis.getVoices();
-                const preferred = voices.find(v => v.lang.includes('en-IN')) ||
-                                  voices.find(v => v.name.includes('Google') && v.lang.startsWith('en')) ||
-                                  voices.find(v => v.lang.startsWith('en'));
-                if (preferred) utter.voice = preferred;
-
-                utter.rate = Math.min(1.8, Math.max(0.75, 1.0 * speedMultiplier));
+                utter.lang = 'en-IN';
+                utter.rate = Math.min(1.8, Math.max(0.75, playbackSpeed * 1.05));
                 utter.pitch = 1.02;
-                utter.volume = 1.0;
-
-                utter.onend = () => { isSpeaking = false; };
-                utter.onerror = () => { isSpeaking = false; };
-
                 window.speechSynthesis.speak(utter);
-            } catch (e) {
-                isSpeaking = false;
-            }
+            } catch (e) {}
         }
 
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-        }
+        // =========================================================================
+        // 5. HIGH-PRECISION 1080x1920 (9:16) LUXURY CANVAS RENDERER
+        // =========================================================================
+        const canvas = document.getElementById('reelCanvas');
+        const ctx = canvas.getContext('2d');
 
-        function getStageSpeechText(stage) {
-            if (stage === -1) {
-                return "Welcome to Suman Jewellers Golden Rose Magic Scheme. Watch how 11 monthly installments build your 22 karat gold.";
-            }
-            if (stage >= 0 && stage <= 10) {
-                return goldData[stage].voice;
-            }
-            if (stage === 11) {
-                return "In 11 months, your total principal of one lakh ten thousand rupees secures 7.9828 grams of 22 karat gold, at an average rate of one lakh thirty-seven thousand seven hundred ninety-six rupees per 10 grams.";
-            }
-            return "";
-        }
-
-        function getMinStageDuration(stage) {
-            if (stage === -1) return 3.2;
-            if (stage >= 0 && stage <= 10) return 2.4;
-            if (stage === 11) return 5.5;
-            return 1.0;
-        }
-
-        // =========================================================
-        // CANVAS DRAWING HELPERS
-        // =========================================================
-        function formatINR(num) {
-            return num.toLocaleString('en-IN');
-        }
-
-        function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+        function drawRoundRect(x, y, w, h, r) {
             ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
             ctx.closePath();
-            if (fill) {
-                ctx.fillStyle = fill;
-                ctx.fill();
-            }
-            if (stroke) {
-                ctx.strokeStyle = stroke;
-                ctx.stroke();
-            }
         }
 
-        function drawFrame() {
-            const W = canvas.width;
-            const H = canvas.height;
+        function renderCanvasFrame(state) {
+            const W = 1080;
+            const H = 1920;
 
-            // 1. Deep Slate Background
+            // 1. Deep Royal Navy-Obsidian Background
             const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-            bgGrad.addColorStop(0, '#090d16');
-            bgGrad.addColorStop(0.5, '#0f172a');
-            bgGrad.addColorStop(1, '#090d16');
+            bgGrad.addColorStop(0, '#070b16');
+            bgGrad.addColorStop(0.5, '#0d1528');
+            bgGrad.addColorStop(1, '#060912');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // 2. Top Official Showroom Banner
+            // Subtle Luxury Radial Glow
+            const glowGrad = ctx.createRadialGradient(W / 2, 340, 40, W / 2, 340, 620);
+            glowGrad.addColorStop(0, 'rgba(251, 191, 36, 0.16)');
+            glowGrad.addColorStop(0.6, 'rgba(128, 0, 32, 0.10)');
+            glowGrad.addColorStop(1, 'rgba(7, 11, 22, 0)');
+            ctx.fillStyle = glowGrad;
+            ctx.fillRect(0, 0, W, 900);
+
+            // Outer Gold Frame Border
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 3;
+            drawRoundRect(24, 24, W - 48, H - 48, 36);
+            ctx.stroke();
+
+            // 2. Top Banner & Suman Jewellers Brand Header
             ctx.save();
-            if (bannerLoaded) {
-                try {
-                    ctx.drawImage(bannerImg, 0, 0, W, 155);
-                    const bannerOverlay = ctx.createLinearGradient(0, 0, 0, 155);
-                    bannerOverlay.addColorStop(0, 'rgba(9, 13, 22, 0.25)');
-                    bannerOverlay.addColorStop(1, 'rgba(9, 13, 22, 0.95)');
-                    ctx.fillStyle = bannerOverlay;
-                    ctx.fillRect(0, 0, W, 155);
-                } catch(e) {
-                    ctx.fillStyle = '#800020';
-                    ctx.fillRect(0, 0, W, 130);
-                }
+            drawRoundRect(42, 42, W - 84, 150, 24);
+            ctx.clip();
+            if (bannerImg && bannerImg.complete && bannerImg.naturalWidth > 0) {
+                ctx.drawImage(bannerImg, 42, 42, W - 84, 150);
+                ctx.fillStyle = 'rgba(7, 11, 22, 0.62)';
+                ctx.fillRect(42, 42, W - 84, 150);
             } else {
-                ctx.fillStyle = '#800020';
-                ctx.fillRect(0, 0, W, 130);
+                const banGrad = ctx.createLinearGradient(42, 42, W - 42, 192);
+                banGrad.addColorStop(0, '#4c0519');
+                banGrad.addColorStop(0.5, '#800020');
+                banGrad.addColorStop(1, '#4c0519');
+                ctx.fillStyle = banGrad;
+                ctx.fillRect(42, 42, W - 84, 150);
             }
             ctx.restore();
 
-            // 3. Official White Circular Framed Logo Badge
-            const logoRadius = 48;
-            const logoCenterX = W / 2;
-            const logoCenterY = 128;
+            // Circular White Logo Badge overlapping Banner
+            const logoCx = W / 2;
+            const logoCy = 192;
+            const logoR = 64;
 
             ctx.save();
             ctx.beginPath();
-            ctx.arc(logoCenterX, logoCenterY, logoRadius, 0, Math.PI * 2);
+            ctx.arc(logoCx, logoCy, logoR + 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = '#fbbf24';
-            ctx.stroke();
             ctx.clip();
 
-            if (logoLoaded) {
-                try {
-                    ctx.drawImage(brandLogo, logoCenterX - 38, logoCenterY - 38, 76, 76);
-                } catch(e) {
-                    ctx.fillStyle = '#800020';
-                    ctx.font = '900 32px "Segoe UI", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('SJ', logoCenterX, logoCenterY + 11);
-                }
+            if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+                ctx.drawImage(logoImg, logoCx - logoR + 6, logoCy - logoR + 6, (logoR - 6) * 2, (logoR - 6) * 2);
             } else {
                 ctx.fillStyle = '#800020';
-                ctx.font = '900 32px "Segoe UI", sans-serif';
+                ctx.font = '800 42px Cinzel, Georgia, serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('SJ', logoCenterX, logoCenterY + 11);
+                ctx.textBaseline = 'middle';
+                ctx.fillText('SJ', logoCx, logoCy);
             }
             ctx.restore();
 
-            // 4. Brand Titles
+            // Brand Title & Tagline
             ctx.textAlign = 'center';
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 44px "Segoe UI", sans-serif';
-            ctx.fillText('GOLDEN ROSE MAGIC', W / 2, 224);
+            ctx.font = '800 42px Cinzel, Georgia, serif';
+            ctx.fillText('SUMAN JEWELLERS', W / 2, 305);
 
             ctx.fillStyle = '#fbbf24';
-            ctx.font = '700 25px "Segoe UI", sans-serif';
-            ctx.fillText('For Easy Jewellery Purchase (11 Months) • Suman Jewellers', W / 2, 260);
+            ctx.font = '700 22px Inter, sans-serif';
+            ctx.fillText('GOLDEN ROSE MAGIC SCHEME  •  22K GOLD ACCUMULATION', W / 2, 344);
 
-            // 5. Dynamic Live Explainer Banner
-            let bannerTitle = "GRMS 11-Month Gold Passbook";
-            let bannerSub = "Monthly installment locks 22K Gold weight at live showroom rate";
+            // 3. Animated Explainer Banner Box
+            drawRoundRect(48, 372, W - 96, 108, 20);
+            ctx.fillStyle = 'rgba(128, 0, 32, 0.35)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
 
-            if (currentStage >= 0 && currentStage <= 10) {
-                const item = goldData[currentStage];
-                bannerTitle = `Month ${item.step} of 11  •  Total Gold: ${item.totalWt.toFixed(4)} gm`;
-                bannerSub = item.note;
-            } else if (currentStage >= 11) {
-                bannerTitle = "11-Month Average 22K Rate: ₹1,37,796 / 10g";
-                bannerSub = "Total Principal ₹1,10,000 → 7.9828 gm 22K Gold Accumulated!";
-            }
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '700 23px Inter, sans-serif';
+            ctx.fillText(state.headline || '11-Month Smart Gold SIP Advantage', W / 2, 416);
 
-            roundRect(ctx, 50, 286, W - 100, 126, 18, 'rgba(128, 0, 32, 0.4)', 'rgba(251, 191, 36, 0.6)');
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 28px "Segoe UI", sans-serif';
-            ctx.fillText(bannerTitle, 82, 336);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '500 20px Inter, sans-serif';
+            ctx.fillText(state.subheadline || 'Every ₹10,000 books pure 22K gold at live market rates', W / 2, 452);
 
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = '500 24px "Segoe UI", sans-serif';
-            ctx.fillText(bannerSub, 82, 382);
+            // 4. Structured 11-Month Ledger Table (Cleanly Aligned Columns)
+            const tableX = 48;
+            const tableY = 504;
+            const tableW = W - 96; // 984px
+            const headerH = 62;
+            const rowH = 74;
 
-            // Animated Audio Equalizer Bars when playing
-            if (isPlaying && currentStage < 12 && (voiceEnabled || musicEnabled)) {
-                for (let b = 0; b < 4; b++) {
-                    const barH = 12 + Math.abs(Math.sin(totalClock * 10 + b * 1.4)) * 22;
-                    roundRect(ctx, W - 125 + b * 11, 334 - barH / 2, 6, barH, 3, '#fbbf24', null);
-                }
-            }
-
-            // 6. Table Headers
-            const tableX = 50;
-            const tableY = 438;
-            const tableW = W - 100;
-            const rowH = 72;
-
+            // Column X centers
             const cols = [
-                { label: 'M#',          x: tableX + 45 },
-                { label: 'Gold 22K/10g',x: tableX + 200 },
-                { label: 'Amt.',        x: tableX + 385 },
-                { label: 'Total Amt.',  x: tableX + 555 },
-                { label: 'Gold Wt.',    x: tableX + 730 },
-                { label: 'Total Wt.',   x: tableX + 900 }
+                { label: 'MTH', x: tableX + 58 },
+                { label: '22K RATE /10g', x: tableX + 215 },
+                { label: 'INSTALLMENT', x: tableX + 410 },
+                { label: 'TOTAL AMT.', x: tableX + 595 },
+                { label: 'GOLD WT.', x: tableX + 765 },
+                { label: 'TOTAL GOLD', x: tableX + 912 }
             ];
 
-            roundRect(ctx, tableX, tableY, tableW, 64, 12, '#1e293b', 'rgba(251, 191, 36, 0.3)');
+            // Table Header Background
+            drawRoundRect(tableX, tableY, tableW, headerH, 14);
+            ctx.fillStyle = '#162038';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 24px "Segoe UI", sans-serif';
+            ctx.font = '800 18px Inter, sans-serif';
             ctx.textAlign = 'center';
-            cols.forEach(c => ctx.fillText(c.label, c.x, tableY + 41));
+            cols.forEach(c => {
+                ctx.fillText(c.label, c.x, tableY + 38);
+            });
 
-            // 7. Animated Table Rows
-            goldData.forEach((row, idx) => {
-                if (currentStage < idx) return;
+            // 11 Rows
+            const visibleRows = state.visibleCount;
+            const activeIndex = state.activeIndex;
 
-                const isCurrentRow = (currentStage === idx);
-                const animProgress = isCurrentRow ? Math.min(1, stageElapsed / 0.35) : 1;
-                const ease = 1 - Math.pow(1 - animProgress, 3);
-                const y = tableY + 74 + idx * rowH;
-                const isHighlightDip = (row.rate === 114250 || row.rate === 134550);
+            for (let i = 0; i < chartData.length; i++) {
+                const r = chartData[i];
+                const ry = tableY + headerH + 8 + i * rowH;
+                const isRevealed = i < visibleRows;
+                const isActive = i === activeIndex;
 
-                ctx.save();
-                ctx.globalAlpha = ease;
-                ctx.translate(0, (1 - ease) * 14);
-
-                let rowBg = idx % 2 === 0 ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.02)';
-                let rowStroke = 'rgba(255, 255, 255, 0.07)';
-
-                if (isCurrentRow) {
-                    rowBg = 'rgba(251, 191, 36, 0.24)';
-                    rowStroke = '#fbbf24';
-                } else if (isHighlightDip && currentStage >= 11) {
-                    rowBg = 'rgba(16, 185, 129, 0.16)';
-                    rowStroke = 'rgba(16, 185, 129, 0.45)';
+                // Row card background
+                drawRoundRect(tableX, ry, tableW, rowH - 6, 12);
+                if (isActive) {
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.24)';
+                    ctx.fill();
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                } else if (isRevealed) {
+                    ctx.fillStyle = i % 2 === 0 ? 'rgba(19, 29, 51, 0.92)' : 'rgba(14, 22, 40, 0.92)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = 'rgba(13, 20, 36, 0.35)';
+                    ctx.fill();
                 }
 
-                roundRect(ctx, tableX, y, tableW, rowH - 7, 10, rowBg, rowStroke);
+                if (!isRevealed) {
+                    ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+                    ctx.font = '600 19px JetBrains Mono, monospace';
+                    ctx.fillText(`#${r.month}`, cols[0].x, ry + 41);
+                    ctx.fillText('—', cols[1].x, ry + 41);
+                    ctx.fillText('—', cols[2].x, ry + 41);
+                    ctx.fillText('—', cols[3].x, ry + 41);
+                    ctx.fillText('—', cols[4].x, ry + 41);
+                    ctx.fillText('—', cols[5].x, ry + 41);
+                    continue;
+                }
 
-                ctx.font = isCurrentRow ? 'bold 25px "Segoe UI", sans-serif' : '600 24px "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
+                // Highlight lowest gold rate (Month 11: 114,250)
+                const isDipMonth = r.rate <= 120000;
 
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText(row.step, cols[0].x, y + 41);
+                ctx.font = '800 20px JetBrains Mono, monospace';
+                ctx.fillStyle = isActive ? '#fbbf24' : '#94a3b8';
+                ctx.fillText(`${r.month}`, cols[0].x, ry + 41);
 
-                ctx.fillStyle = isHighlightDip ? '#34d399' : '#fef3c7';
-                ctx.fillText(formatINR(row.rate), cols[1].x, y + 41);
+                ctx.fillStyle = isDipMonth ? '#34d399' : '#fef08a';
+                ctx.fillText(`${formatIndian(r.rate)}`, cols[1].x, ry + 41);
 
                 ctx.fillStyle = '#e2e8f0';
-                ctx.fillText(formatINR(row.amt), cols[2].x, y + 41);
+                ctx.fillText(`${formatIndian(r.amount)}`, cols[2].x, ry + 41);
 
-                ctx.fillStyle = '#cbd5e1';
-                ctx.fillText(formatINR(row.totalAmt), cols[3].x, y + 41);
-
-                ctx.fillStyle = isHighlightDip ? '#34d399' : '#ffffff';
-                ctx.fillText(row.wt.toFixed(4), cols[4].x, y + 41);
-
-                roundRect(ctx, cols[5].x - 75, y + 9, 150, 46, 8, 'rgba(251, 191, 36, 0.16)', null);
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 24px "Segoe UI", sans-serif';
-                ctx.fillText(row.totalWt.toFixed(4) + 'g', cols[5].x, y + 41);
-
-                ctx.restore();
-            });
-
-            // 8. Summary & Valuation Card (Stage 11+)
-            if (currentStage >= 11) {
-                const sumProgress = (currentStage === 11) ? Math.min(1, stageElapsed / 0.5) : 1;
-                const easeSum = 1 - Math.pow(1 - sumProgress, 3);
-                const cardY = 1330;
-
-                ctx.save();
-                ctx.globalAlpha = easeSum;
-                ctx.translate(0, (1 - easeSum) * 24);
-
-                roundRect(ctx, 50, cardY, W - 100, 450, 24, '#1e293b', '#fbbf24');
-
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = '800 30px "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('GRMS MATURITY & AVERAGE SUMMARY', W / 2, cardY + 52);
-
-                ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(90, cardY + 74);
-                ctx.lineTo(W - 90, cardY + 74);
-                ctx.stroke();
-
-                const metricY = cardY + 135;
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Total Principal', 230, metricY);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('₹1,10,000', 230, metricY + 48);
+                ctx.fillText(`${formatIndian(r.totalAmount)}`, cols[3].x, ry + 41);
 
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Average 22K Rate', 540, metricY);
-                ctx.fillStyle = '#38bdf8';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('₹1,37,796', 540, metricY + 48);
+                ctx.fillStyle = isDipMonth ? '#34d399' : '#cbd5e1';
+                ctx.fillText(`${r.goldWt.toFixed(4)}`, cols[4].x, ry + 41);
 
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Total 22K Gold', 850, metricY);
                 ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('7.9828 gm', 850, metricY + 48);
-
-                const rateVal = parseFloat(currentRateInput.value);
-                const hasRate = !isNaN(rateVal) && rateVal > 0;
-                const currentValuation = hasRate ? Math.round((rateVal / 10) * SUMMARY_TOTAL_WT) : null;
-                const profit = hasRate ? (currentValuation - SUMMARY_TOTAL_AMT) : null;
-
-                roundRect(ctx, 90, cardY + 220, W - 180, 155, 16, 'rgba(9, 13, 22, 0.85)', 'rgba(251, 191, 36, 0.25)');
-
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = '600 25px "Segoe UI", sans-serif';
-                ctx.fillText('Current 22K Rate (10g):', 125, cardY + 278);
-
-                ctx.textAlign = 'right';
-                ctx.fillStyle = '#fef3c7';
-                ctx.font = 'bold 29px "Segoe UI", sans-serif';
-                ctx.fillText(hasRate ? `₹${formatINR(rateVal)}` : '—', W - 125, cardY + 278);
-
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 28px "Segoe UI", sans-serif';
-                ctx.fillText('Current Gold Value (Amt.):', 125, cardY + 340);
-
-                ctx.textAlign = 'right';
-                if (hasRate) {
-                    const sign = profit >= 0 ? '+' : '';
-                    ctx.fillStyle = profit >= 0 ? '#34d399' : '#f87171';
-                    ctx.font = 'bold 31px "Segoe UI", sans-serif';
-                    ctx.fillText(`₹${formatINR(currentValuation)} (${sign}₹${formatINR(profit)})`, W - 125, cardY + 340);
-                } else {
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.fillText('—', W - 125, cardY + 340);
-                }
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 21px "Segoe UI", sans-serif';
-                ctx.fillText('Pure 22K BIS Hallmarked Jewellery  •  Suman Jewellers (Since 1996)', W / 2, cardY + 422);
-
-                ctx.restore();
+                ctx.fillText(`${r.cumGoldWt.toFixed(4)}g`, cols[5].x, ry + 41);
             }
 
-            // 9. Bottom Brand Watermark & Progress Bar
-            ctx.textAlign = 'center';
-            ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
-            ctx.font = '600 22px "Segoe UI", sans-serif';
-            ctx.fillText('Suman Jewellers  •  Golden Rose Magic Scheme Portal', W / 2, H - 36);
+            // 5. Bottom Summary KPI Dashboard (Matches Chart Bottom Section)
+            const footY = 1412;
+            const currentIdx = Math.max(0, Math.min(chartData.length - 1, visibleRows - 1));
+            const liveRow = visibleRows > 0 ? chartData[currentIdx] : { totalAmount: 0, cumGoldWt: 0 };
+            const liveAvg = liveRow.cumGoldWt > 0 ? Math.round(liveRow.totalAmount / (liveRow.cumGoldWt / 10)) : 0;
 
-            const progressRatio = Math.min(1, Math.max(0, (currentStage + 1) / 13));
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-            ctx.fillRect(0, H - 14, W, 14);
+            // Left Card: Total Deposited & Average 22K Rate
+            drawRoundRect(48, footY, 476, 220, 20);
+            ctx.fillStyle = '#111a2e';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 18px Inter, sans-serif';
+            ctx.fillText('TOTAL DEPOSITED (11 MONTHS)', 76, footY + 42);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 34px JetBrains Mono, monospace';
+            ctx.fillText(`₹${formatIndian(liveRow.totalAmount)}`, 76, footY + 84);
+
             ctx.fillStyle = '#fbbf24';
-            ctx.fillRect(0, H - 14, W * progressRatio, 14);
+            ctx.font = '700 18px Inter, sans-serif';
+            ctx.fillText('AVERAGE 22K RATE ACHIEVED', 76, footY + 138);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = '800 34px JetBrains Mono, monospace';
+            ctx.fillText(liveAvg > 0 ? `₹${formatIndian(liveAvg)} /10g` : '—', 76, footY + 180);
+
+            // Right Card: Total Gold Weight & Current 22K Valuation
+            drawRoundRect(556, footY, 476, 220, 20);
+            ctx.fillStyle = '#111a2e';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 18px Inter, sans-serif';
+            ctx.fillText('TOTAL 22K GOLD ACCUMULATED', 584, footY + 42);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = '800 36px JetBrains Mono, monospace';
+            ctx.fillText(`${liveRow.cumGoldWt.toFixed(4)} gm`, 584, footY + 84);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 18px Inter, sans-serif';
+            ctx.fillText('CURRENT 22K RATE / AMT.', 584, footY + 138);
+
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '800 28px JetBrains Mono, monospace';
+            if (summaryStats.currentRate && visibleRows > 0) {
+                const val = Math.round(liveRow.cumGoldWt * (summaryStats.currentRate / 10));
+                ctx.fillText(`₹${formatIndian(summaryStats.currentRate)} → ₹${formatIndian(val)}`, 584, footY + 180);
+            } else {
+                ctx.fillText('Current Rate:  -', 584, footY + 180);
+            }
+
+            // 6. Final Takeaway Strip & Showroom Footer
+            drawRoundRect(48, 1656, W - 96, 126, 20);
+            const stripGrad = ctx.createLinearGradient(48, 1656, W - 48, 1782);
+            stripGrad.addColorStop(0, '#800020');
+            stripGrad.addColorStop(1, '#580016');
+            ctx.fillStyle = stripGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = '800 24px Inter, sans-serif';
+            ctx.fillText('BEAT GOLD PRICE VOLATILITY WITH RUPEE COST AVERAGING', W / 2, 1705);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '600 20px Inter, sans-serif';
+            ctx.fillText('Book 22K Gold Grams Every Month • Zero Making Charge Surprises', W / 2, 1745);
+
+            // Bottom Showroom Signature
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 18px Inter, sans-serif';
+            ctx.fillText('Suman Jewellers • Trusted Pure 22K Hallmarked Jewellery Since 1996', W / 2, 1842);
         }
 
-        // =========================================================
-        // MAIN STAGE-SYNCED ANIMATION LOOP
-        // =========================================================
-        function tick(timestamp) {
-            if (!lastTimestamp) lastTimestamp = timestamp;
-            const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000); // Clamp dt to prevent huge jumps
-            lastTimestamp = timestamp;
+        function renderStaticFrame() {
+            renderCanvasFrame({
+                visibleCount: chartData.length,
+                activeIndex: -1,
+                headline: '11-Month Smart Gold Accumulation Plan',
+                subheadline: '₹1,10,000 Invested → 7.9828 gm Pure 22K Gold at ₹1,37,796 Avg. Rate'
+            });
+        }
 
-            if (isPlaying && currentStage < 12) {
-                totalClock += dt;
-                stageElapsed += dt * speedMultiplier;
+        // =========================================================================
+        // 6. DETERMINISTIC TIMELINE & RELIABLE VIDEO RECORDER (FIXED FOR GITHUB)
+        // =========================================================================
+        let isRunning = false;
+        let animFrameId = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
 
-                if (isRecording) {
-                    recordingSeconds += dt;
-                    const stageLabel = currentStage === -1 ? "Intro" : (currentStage <= 10 ? `Month ${currentStage + 1}/11` : "Final Summary");
-                    statusText.textContent = `🔴 Recording (${recordingSeconds.toFixed(1)}s) • ${stageLabel} • Do not switch tab...`;
+        function setUiBusy(busy, statusLabel, isRec = false) {
+            isRunning = busy;
+            document.getElementById('btnPlayPreview').disabled = busy;
+            document.getElementById('btnDownloadVideo').disabled = busy;
+            document.getElementById('statusText').textContent = statusLabel;
+            const dot = document.getElementById('statusDot');
+            dot.classList.toggle('recording', isRec);
+        }
+
+        function buildTimelineStages() {
+            const stages = [
+                {
+                    durationMs: 3200,
+                    visibleCount: 0,
+                    activeIndex: -1,
+                    headline: 'Welcome to Suman Jewellers Gold Accumulation',
+                    subheadline: 'See how ₹10,000 monthly protects you from gold rate swings',
+                    narration: 'Welcome to Suman Jewellers. Discover how investing ten thousand rupees monthly builds pure 22 karat gold weight systematically.'
+                }
+            ];
+
+            chartData.forEach((row, idx) => {
+                const isDip = row.rate <= 120000;
+                const isPeak = row.rate >= 149000;
+                let note = `Booked ${row.goldWt.toFixed(4)} gm at ₹${formatIndian(row.rate)} per 10g`;
+                let voice = `Month ${row.month}. At ${formatIndian(row.rate)} rupees, you book ${row.goldWt.toFixed(4)} grams. Total gold is ${row.cumGoldWt.toFixed(4)} grams.`;
+
+                if (isDip) {
+                    note = `MARKET DIP BONUS! Highest booking of ${row.goldWt.toFixed(4)} gm at ₹${formatIndian(row.rate)}`;
+                    voice = `Month ${row.month} is a major price drop to ${formatIndian(row.rate)} rupees! You get maximum gold of ${row.goldWt.toFixed(4)} grams.`;
+                } else if (isPeak) {
+                    note = `High market rate ₹${formatIndian(row.rate)} — Disciplined accumulation continues`;
                 }
 
-                // Trigger speech once at start of each stage
-                if (!stageHasSpoken) {
-                    stageHasSpoken = true;
-                    const line = getStageSpeechText(currentStage);
-                    if (line) speakStageLine(line);
+                stages.push({
+                    durationMs: isDip ? 2600 : 1850,
+                    visibleCount: idx + 1,
+                    activeIndex: idx,
+                    headline: `Month ${row.month}: ₹${formatIndian(row.amount)} → +${row.goldWt.toFixed(4)} gm 22K Gold`,
+                    subheadline: note,
+                    narration: voice
+                });
+            });
+
+            stages.push({
+                durationMs: 3800,
+                visibleCount: chartData.length,
+                activeIndex: -1,
+                headline: `11-Month Result: ${summaryStats.totalGold.toFixed(4)} gm Pure 22K Gold`,
+                subheadline: `Average Rate ₹${formatIndian(summaryStats.avgRate)}/10g • Beat Peak Market Prices!`,
+                narration: `In 11 months, your total investment of ${formatIndian(summaryStats.totalAmount)} rupees accumulates ${summaryStats.totalGold.toFixed(4)} grams of pure 22 karat gold at an average rate of ${formatIndian(summaryStats.avgRate)} rupees.`
+            });
+
+            return stages;
+        }
+
+        function startSequence(recordVideo) {
+            if (isRunning) return;
+
+            recalculateChart();
+            startRoyalMusic();
+
+            const stages = buildTimelineStages();
+            const scaledStages = stages.map(s => ({
+                ...s,
+                durationMs: Math.round(s.durationMs / playbackSpeed)
+            }));
+            const totalDurationMs = scaledStages.reduce((acc, s) => acc + s.durationMs, 0);
+
+            // Configure MediaRecorder if downloading
+            recordedChunks = [];
+            let selectedMime = 'video/webm';
+            let fileExt = 'webm';
+
+            if (recordVideo) {
+                if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                    alert('Your browser does not support direct canvas video recording. Please use Chrome, Edge, or Firefox.');
+                    stopRoyalMusic();
+                    return;
                 }
 
-                // Advance to next stage ONLY when minimum stage duration AND speech finish
-                const minDur = getMinStageDuration(currentStage);
-                const speechFinished = (!voiceEnabled || !isSpeaking || stageElapsed > 10);
+                const userChoice = document.getElementById('exportFormatSelect').value;
+                const mp4Candidates = [
+                    'video/mp4;codecs=avc1,mp4a.40.2',
+                    'video/mp4;codecs=avc1',
+                    'video/mp4'
+                ];
+                const webmCandidates = [
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm'
+                ];
 
-                if (stageElapsed >= minDur && speechFinished) {
-                    currentStage++;
-                    stageElapsed = 0;
-                    stageHasSpoken = false;
-
-                    if (currentStage >= 12) {
-                        isPlaying = false;
-                        if (isRecording) {
-                            stopRecording();
-                        } else {
-                            statusText.textContent = "✅ Presentation Complete! Click Play to replay or Download Video.";
-                        }
+                let supportedMime = '';
+                for (const m of [...mp4Candidates, ...webmCandidates]) {
+                    if (MediaRecorder.isTypeSupported(m)) {
+                        supportedMime = m;
+                        break;
                     }
                 }
+                selectedMime = supportedMime || 'video/webm';
+                if (userChoice === 'mp4' || selectedMime.includes('mp4')) {
+                    fileExt = 'mp4';
+                } else {
+                    fileExt = 'webm';
+                }
+
+                // Combine 30fps Canvas Video Track + Royal Synth Audio Track
+                const videoStream = canvas.captureStream(30);
+                const combinedTracks = [...videoStream.getVideoTracks()];
+                if (audioDestNode && audioDestNode.stream) {
+                    combinedTracks.push(...audioDestNode.stream.getAudioTracks());
+                }
+                const combinedStream = new MediaStream(combinedTracks);
+
+                try {
+                    mediaRecorder = new MediaRecorder(combinedStream, {
+                        mimeType: selectedMime,
+                        videoBitsPerSecond: 5000000
+                    });
+                } catch (e) {
+                    mediaRecorder = new MediaRecorder(combinedStream);
+                }
+
+                mediaRecorder.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) {
+                        recordedChunks.push(ev.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: selectedMime });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = `Suman_Jewellers_Gold_SIP_${playbackSpeed}x.${fileExt}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 1500);
+                    setUiBusy(false, `EXPORTED (${fileExt.toUpperCase()}) • READY`, false);
+                };
+
+                // Render initial frame before starting recorder so frame 0 is non-blank
+                renderCanvasFrame(scaledStages[0]);
+                mediaRecorder.start(250);
             }
 
-            drawFrame();
-            requestAnimationFrame(tick);
-        }
+            setUiBusy(
+                true,
+                recordVideo ? `RECORDING 9:16 HD (${playbackSpeed}x)...` : `PREVIEWING (${playbackSpeed}x)...`,
+                recordVideo
+            );
 
-        function resetToStart() {
-            ensureAudioReady();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            isSpeaking = false;
-            stageHasSpoken = false;
-            currentStage = -1;
-            stageElapsed = 0;
-            recordingSeconds = 0;
-            musicBeat = 0;
-            isPlaying = true;
-            lastTimestamp = performance.now();
-            drawFrame(); // Immediately paint frame 0 (Intro) so recorder captures from the very start!
-        }
+            let startTime = null;
+            let lastStageIdx = -1;
 
-        // Audio Toggles
-        toggleVoiceBtn.addEventListener('click', () => {
-            voiceEnabled = !voiceEnabled;
-            toggleVoiceBtn.classList.toggle('active', voiceEnabled);
-            toggleVoiceBtn.textContent = voiceEnabled ? '🗣️ Voiceover: ON' : '🔇 Voiceover: OFF';
-            if (!voiceEnabled && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                isSpeaking = false;
-            }
-        });
+            function tick(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
 
-        toggleMusicBtn.addEventListener('click', () => {
-            musicEnabled = !musicEnabled;
-            toggleMusicBtn.classList.toggle('active', musicEnabled);
-            toggleMusicBtn.textContent = musicEnabled ? '🎵 Music: ON' : '🔇 Music: OFF';
-            ensureAudioReady();
-            if (masterMusicGain && audioCtx) {
-                masterMusicGain.gain.setValueAtTime(musicEnabled ? 0.35 : 0, audioCtx.currentTime);
-            }
-        });
+                // Determine active stage by cumulative elapsed time
+                let acc = 0;
+                let currentStageIdx = scaledStages.length - 1;
+                for (let i = 0; i < scaledStages.length; i++) {
+                    acc += scaledStages[i].durationMs;
+                    if (elapsed < acc) {
+                        currentStageIdx = i;
+                        break;
+                    }
+                }
 
-        // Speed Controls
-        speedBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                if (isRecording) return;
-                speedBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                speedMultiplier = parseFloat(btn.dataset.speed);
-                statusText.textContent = `Speed set to ${speedMultiplier}x`;
-            });
-        });
+                const stage = scaledStages[currentStageIdx];
 
-        // Play / Replay Button
-        replayBtn.addEventListener('click', () => {
-            if (isRecording) return;
-            resetToStart();
-            statusText.textContent = `Playing full presentation at ${speedMultiplier}x...`;
-        });
+                if (currentStageIdx !== lastStageIdx) {
+                    lastStageIdx = currentStageIdx;
+                    renderLedgerTable(stage.activeIndex);
+                    speakNarration(stage.narration);
+                    if (stage.activeIndex >= 0) {
+                        const row = chartData[stage.activeIndex];
+                        playToneCue(row && row.rate <= 120000 ? 1046.5 : 783.99);
+                    }
+                }
 
-        // Live Rate Input
-        currentRateInput.addEventListener('input', () => {
-            drawFrame();
-        });
+                // Draw frame on every animation tick so captureStream receives continuous frames
+                renderCanvasFrame(stage);
 
-        // Record & Download FULL 9:16 Video + Embedded Music Track
-        recordBtn.addEventListener('click', () => {
-            if (isRecording) return;
+                const pct = Math.min(100, (elapsed / totalDurationMs) * 100);
+                document.getElementById('progressFill').style.width = pct.toFixed(1) + '%';
 
-            // 1. Reset animation to Intro (stage -1) and paint initial frame FIRST
-            resetToStart();
+                if (recordVideo) {
+                    const sec = (elapsed / 1000).toFixed(1);
+                    const totSec = (totalDurationMs / 1000).toFixed(1);
+                    document.getElementById('statusText').textContent = `REC ${sec}s / ${totSec}s (${playbackSpeed}x)`;
+                }
 
-            // 2. Capture 30fps stream cleanly
-            let canvasStream;
-            try {
-                canvasStream = canvas.captureStream(30);
-            } catch (err) {
-                statusText.textContent = "⚠️ Browser blocked canvas capture. Please open file directly in Chrome/Edge.";
-                isPlaying = false;
-                return;
-            }
+                if (elapsed < totalDurationMs) {
+                    animFrameId = requestAnimationFrame(tick);
+                } else {
+                    // Hold final summary frame cleanly for 400ms before finalizing
+                    renderCanvasFrame(scaledStages[scaledStages.length - 1]);
+                    renderLedgerTable(-1);
+                    stopRoyalMusic();
 
-            const combinedTracks = [...canvasStream.getVideoTracks()];
-
-            if (musicEnabled && audioDestNode && audioDestNode.stream) {
-                const audioTracks = audioDestNode.stream.getAudioTracks();
-                if (audioTracks.length > 0) {
-                    combinedTracks.push(audioTracks[0]);
+                    setTimeout(() => {
+                        if (recordVideo && mediaRecorder && mediaRecorder.state !== 'inactive') {
+                            mediaRecorder.stop();
+                        } else {
+                            setUiBusy(false, 'PREVIEW COMPLETE • READY', false);
+                        }
+                    }, 400);
                 }
             }
 
-            const finalStream = new MediaStream(combinedTracks);
-
-            // Use the most stable video+audio codec supported by Chrome/Edge/Firefox
-            const mimeCandidates = [
-                'video/webm;codecs=vp9,opus',
-                'video/webm;codecs=vp8,opus',
-                'video/webm',
-                'video/mp4'
-            ];
-            let selectedMime = '';
-            for (const m of mimeCandidates) {
-                if (MediaRecorder.isTypeSupported(m)) {
-                    selectedMime = m;
-                    break;
-                }
-            }
-            const fileExt = selectedMime.includes('mp4') ? 'mp4' : 'webm';
-
-            try {
-                mediaRecorder = selectedMime
-                    ? new MediaRecorder(finalStream, { mimeType: selectedMime, videoBitsPerSecond: 6000000 })
-                    : new MediaRecorder(finalStream);
-            } catch (e) {
-                mediaRecorder = new MediaRecorder(finalStream);
-            }
-
-            recordedChunks = [];
-            mediaRecorder.ondataavailable = (event) => {
-                if (event.data && event.data.size > 0) {
-                    recordedChunks.push(event.data);
-                }
-            };
-
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(recordedChunks, { type: selectedMime || 'video/webm' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `Suman_Jewellers_GRMS_${speedMultiplier}x.${fileExt}`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-                const finalDur = recordingSeconds.toFixed(1);
-                isRecording = false;
-                recordBtn.disabled = false;
-                replayBtn.disabled = false;
-                statusText.textContent = `✅ Downloaded ${finalDur}s Video: Suman_Jewellers_GRMS_${speedMultiplier}x.${fileExt}`;
-            };
-
-            isRecording = true;
-            recordBtn.disabled = true;
-            replayBtn.disabled = true;
-
-            // Start recording with timeslice (1000ms) so chunks flush continuously and never truncate!
-            mediaRecorder.start(1000);
-        });
-
-        function stopRecording() {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-            }
+            animFrameId = requestAnimationFrame(tick);
         }
 
-        // Initial preview frame
-        drawFrame();
-        requestAnimationFrame(tick);
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            resetDefaultRates();
+            loadBrandImages();
+        });
     </script>
 </body>
 </html>
