@@ -48,8 +48,8 @@
         }
 
         .brand-badge img {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: #ffffff;
             padding: 2px;
@@ -206,10 +206,9 @@
             cursor: not-allowed;
         }
 
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #090d16;
         }
 
         .btn-download {
@@ -226,14 +225,15 @@
             font-size: 0.82rem;
             color: var(--gold-primary);
             text-align: center;
-            min-height: 42px;
+            min-height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 600;
+            line-height: 1.35;
         }
 
-        input[type="number"], select {
+        input[type="number"] {
             width: 100%;
             padding: 10px 12px;
             border-radius: 8px;
@@ -242,15 +242,7 @@
             color: white;
             font-size: 0.95rem;
             font-weight: 700;
-        }
-
-        input[type="number"] {
             font-family: monospace;
-        }
-
-        select option {
-            background: #0f172a;
-            color: white;
         }
 
         .note {
@@ -290,7 +282,7 @@
             </div>
 
             <div class="control-group">
-                <label>2. Explainer Voice &amp; Background Music</label>
+                <label>2. Explainer Voice &amp; Royal Music</label>
                 <div class="audio-toggles">
                     <button type="button" class="toggle-btn active" id="toggleVoiceBtn">🗣️ Voiceover: ON</button>
                     <button type="button" class="toggle-btn active" id="toggleMusicBtn">🎵 Music: ON</button>
@@ -303,18 +295,18 @@
             </div>
 
             <div class="control-group">
-                <label>4. Playback &amp; Video Download</label>
+                <label>4. Playback &amp; Video Export</label>
                 <div class="action-buttons">
-                    <button class="btn btn-secondary" id="replayBtn">▶ Start / Replay with Audio</button>
-                    <button class="btn btn-download" id="recordBtn">⬇ Download 9:16 Video + Music</button>
+                    <button class="btn btn-primary" id="replayBtn">▶ Play Full Explainer + Music</button>
+                    <button class="btn btn-download" id="recordBtn">⬇ Record &amp; Download 9:16 Video</button>
                 </div>
             </div>
 
-            <div class="status-box" id="statusText">Click "Start / Replay with Audio" to hear Voice &amp; Music</div>
+            <div class="status-box" id="statusText">Click "Play Full Explainer + Music" or "Record &amp; Download"</div>
 
             <p class="note">
-                <strong>GitHub Pages Ready:</strong> Save as <code>index.html</code> and deploy.<br>
-                <strong>Audio Note:</strong> Browsers require one click to unlock audio playback. Background luxury music is embedded directly into the downloaded video file!
+                <strong>GitHub Pages Ready:</strong> Rename this file to <code>index.html</code> and upload to GitHub.<br>
+                <strong>Full Video Export:</strong> Records all 11 months + final summary (~35 seconds at 1.0x) with embedded royal music!
             </p>
         </div>
     </div>
@@ -330,628 +322,114 @@
         const toggleVoiceBtn = document.getElementById('toggleVoiceBtn');
         const toggleMusicBtn = document.getElementById('toggleMusicBtn');
 
-        // Preload Suman Jewellers Official Logo
+        // Preload Suman Jewellers Official Banner & White Circular Logo (NO crossOrigin block on canvas)
+        const bannerImg = new Image();
+        bannerImg.src = "https://i.pinimg.com/736x/e0/2d/25/e02d25f6a4cfc5970b015b7a951fa722.jpg";
+        let bannerLoaded = false;
+        bannerImg.onload = () => { bannerLoaded = true; };
+
         const brandLogo = new Image();
-        brandLogo.crossOrigin = "anonymous";
         brandLogo.src = "https://i.pinimg.com/736x/de/1e/3c/de1e3cbb5a80e01aae5e2340602dc02c.jpg";
         let logoLoaded = false;
         brandLogo.onload = () => { logoLoaded = true; };
 
-        // Exact 11-Month GRMS Chart Data + Concise Voice Scripts
+        // Exact 11-Month GRMS Chart Data + Crisp Natural Voice Scripts
         const goldData = [
-            { step: 1,  rate: 141450, amt: 10000, totalAmt: 10000,  wt: 0.7070, totalWt: 0.7070, note: "Month 1: ₹10,000 books 0.7070g 22K Gold at ₹1,41,450/10g", voice: "Month one. Ten thousand rupees locks zero point seven zero seven grams of 22 karat gold." },
-            { step: 2,  rate: 141450, amt: 10000, totalAmt: 20000,  wt: 0.7070, totalWt: 1.4139, note: "Month 2: Consistent rate locks in another 0.7070g", voice: "Month two. Total gold reaches one point four one grams." },
-            { step: 3,  rate: 149750, amt: 10000, totalAmt: 30000,  wt: 0.6678, totalWt: 2.0817, note: "Month 3: Rate peaks (₹1.49L) → 0.6678g booked safely", voice: "Month three. Even when rates rise, you safely add zero point six six grams." },
-            { step: 4,  rate: 138250, amt: 10000, totalAmt: 40000,  wt: 0.7233, totalWt: 2.8050, note: "Month 4: Market dips → higher weight (0.7233g) accumulated!", voice: "Month four. Market dips, so you get more gold: zero point seven two grams." },
-            { step: 5,  rate: 138350, amt: 10000, totalAmt: 50000,  wt: 0.7228, totalWt: 3.5278, note: "Month 5: Total 22K Gold passes 3.52 grams", voice: "Month five. Your passbook crosses three point five grams." },
-            { step: 6,  rate: 146550, amt: 10000, totalAmt: 60000,  wt: 0.6824, totalWt: 4.2102, note: "Month 6: ₹60,000 principal deposited → 4.2102g secured", voice: "Month six. Sixty thousand deposited, four point two one grams secured." },
-            { step: 7,  rate: 134550, amt: 10000, totalAmt: 70000,  wt: 0.7432, totalWt: 4.9534, note: "Month 7: Rate drops to ₹1.34L → boosts gold to 0.7432g", voice: "Month seven. Another rate dip boosts your gold weight." },
-            { step: 8,  rate: 137850, amt: 10000, totalAmt: 80000,  wt: 0.7254, totalWt: 5.6788, note: "Month 8: Monthly gold booking averages out price swings", voice: "Month eight. Rupee cost averaging smooths out price swings." },
-            { step: 9,  rate: 141350, amt: 10000, totalAmt: 90000,  wt: 0.7075, totalWt: 6.3863, note: "Month 9: ₹90,000 deposited → 6.3863g in your passbook", voice: "Month nine. Six point three eight grams accumulated." },
-            { step: 10, rate: 138650, amt: 10000, totalAmt: 100000, wt: 0.7212, totalWt: 7.1075, note: "Month 10: Crosses ₹1,00,000 principal & 7.10 grams!", voice: "Month ten. You cross one lakh rupees and seven point one grams." },
-            { step: 11, rate: 114250, amt: 10000, totalAmt: 110000, wt: 0.8753, totalWt: 7.9828, note: "Month 11: Sharp dip to ₹1.14L locks massive 0.8753g!", voice: "Month eleven. A sharp rate drop locks a massive zero point eight seven grams!" }
+            { step: 1,  rate: 141450, amt: 10000, totalAmt: 10000,  wt: 0.7070, totalWt: 0.7070, note: "Month 1: ₹10,000 books 0.7070g 22K Gold at ₹1,41,450/10g", voice: "Month 1. Ten thousand rupees locks 0.7070 grams of 22 karat gold." },
+            { step: 2,  rate: 141450, amt: 10000, totalAmt: 20000,  wt: 0.7070, totalWt: 1.4139, note: "Month 2: Consistent rate locks in another 0.7070g", voice: "Month 2. Your total booked gold rises to 1.4139 grams." },
+            { step: 3,  rate: 149750, amt: 10000, totalAmt: 30000,  wt: 0.6678, totalWt: 2.0817, note: "Month 3: Rate peaks (₹1.49L) → 0.6678g booked safely", voice: "Month 3. Even at a higher market rate, you safely add 0.6678 grams." },
+            { step: 4,  rate: 138250, amt: 10000, totalAmt: 40000,  wt: 0.7233, totalWt: 2.8050, note: "Month 4: Market dips → higher weight (0.7233g) accumulated!", voice: "Month 4. Market dips, so you get more gold: 0.7233 grams." },
+            { step: 5,  rate: 138350, amt: 10000, totalAmt: 50000,  wt: 0.7228, totalWt: 3.5278, note: "Month 5: Total 22K Gold passes 3.52 grams", voice: "Month 5. Your passbook crosses 3.52 grams." },
+            { step: 6,  rate: 146550, amt: 10000, totalAmt: 60000,  wt: 0.6824, totalWt: 4.2102, note: "Month 6: ₹60,000 principal deposited → 4.2102g secured", voice: "Month 6. Sixty thousand deposited, 4.2102 grams secured." },
+            { step: 7,  rate: 134550, amt: 10000, totalAmt: 70000,  wt: 0.7432, totalWt: 4.9534, note: "Month 7: Rate drops to ₹1.34L → boosts gold to 0.7432g", voice: "Month 7. Another rate drop boosts your gold weight to 0.7432 grams." },
+            { step: 8,  rate: 137850, amt: 10000, totalAmt: 80000,  wt: 0.7254, totalWt: 5.6788, note: "Month 8: Monthly gold booking averages out price swings", voice: "Month 8. Monthly booking smooths out gold price fluctuations." },
+            { step: 9,  rate: 141350, amt: 10000, totalAmt: 90000,  wt: 0.7075, totalWt: 6.3863, note: "Month 9: ₹90,000 deposited → 6.3863g in your passbook", voice: "Month 9. 6.3863 grams accumulated." },
+            { step: 10, rate: 138650, amt: 10000, totalAmt: 100000, wt: 0.7212, totalWt: 7.1075, note: "Month 10: Crosses ₹1,00,000 principal & 7.10 grams!", voice: "Month 10. You cross one lakh rupees principal and 7.10 grams." },
+            { step: 11, rate: 114250, amt: 10000, totalAmt: 110000, wt: 0.8753, totalWt: 7.9828, note: "Month 11: Sharp dip to ₹1.14L locks massive 0.8753g!", voice: "Month 11. A sharp dip locks a massive 0.8753 grams!" }
         ];
 
         const SUMMARY_TOTAL_AMT = 110000;
         const SUMMARY_AVG_RATE = 137796;
         const SUMMARY_TOTAL_WT = 7.9828;
 
-        // State Variables
+        // Stage-based State Machine
+        // Stages: -1 (Intro), 0..10 (Months 1..11), 11 (Summary & Outro), 12 (Finished)
         let speedMultiplier = 1.0;
-        let elapsed = 0;
+        let currentStage = 11; // Initial preview shows completed chart
+        let stageElapsed = 0;
+        let totalClock = 0;
+        let recordingSeconds = 0;
         let lastTimestamp = null;
+        let isPlaying = false;
         let isRecording = false;
+
+        // Voiceover tracking
+        let voiceEnabled = true;
+        let isSpeaking = false;
+        let stageHasSpoken = false;
+        let currentUtterance = null;
+
+        // Web Audio Music Engine
+        let musicEnabled = true;
+        let audioCtx = null;
+        let masterMusicGain = null;
+        let audioDestNode = null;
+        let musicScheduler = null;
+        let musicBeat = 0;
+
         let mediaRecorder = null;
         let recordedChunks = [];
 
-        // Audio State
-        let voiceEnabled = true;
-        let musicEnabled = true;
-        let lastSpokenCue = -2; // -1 = intro, 0..10 = rows, 11 = summary
-        let audioCtx = null;
-        let musicGainNode = null;
-        let audioDestNode = null;
-        let musicInterval = null;
-        let isMusicPlaying = false;
-
-        // Timeline configuration (Paced cleanly for voiceover narration)
-        const INTRO_DURATION = 2.6;
-        const ROW_INTERVAL = 2.6;
-        const SUMMARY_START = INTRO_DURATION + (goldData.length * ROW_INTERVAL);
-        const OUTRO_HOLD = 5.0;
-        const TOTAL_DURATION = SUMMARY_START + OUTRO_HOLD;
-
         // =========================================================
-        // WEB AUDIO API: LUXURY AMBIENT SYNTHESIZER & RECORDING STREAM
+        // RICH AUDIBLE ROYAL AMBIENT MUSIC ENGINE (WEB AUDIO API)
         // =========================================================
-        function initAudioEngine() {
+        function ensureAudioReady() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContextClass();
-                musicGainNode = audioCtx.createGain();
-                musicGainNode.gain.value = musicEnabled ? 0.14 : 0;
 
-                // Connect to both speakers and recording stream destination
-                musicGainNode.connect(audioCtx.destination);
+                masterMusicGain = audioCtx.createGain();
+                masterMusicGain.gain.value = musicEnabled ? 0.35 : 0;
+
+                masterMusicGain.connect(audioCtx.destination);
                 audioDestNode = audioCtx.createMediaStreamDestination();
-                musicGainNode.connect(audioDestNode);
+                masterMusicGain.connect(audioDestNode);
             }
             if (audioCtx.state === 'suspended') {
                 audioCtx.resume();
             }
-            startAmbientMusicLoop();
-        }
-
-        function startAmbientMusicLoop() {
-            if (isMusicPlaying) return;
-            isMusicPlaying = true;
-
-            // Warm Royal Harp / Bell Arpeggio Notes (Fmaj7 -> Cmaj7 -> Dm7 -> Bbmaj7)
-            const chords = [
-                [349.23, 440.00, 523.25, 659.25], // F4, A4, C5, E5
-                [261.63, 329.63, 392.00, 493.88], // C4, E4, G4, B4
-                [293.66, 349.23, 440.00, 523.25], // D4, F4, A4, C5
-                [233.08, 293.66, 349.23, 440.00]  // Bb3, D4, F4, A4
-            ];
-            let stepIndex = 0;
-
-            function playPluckNote() {
-                if (!audioCtx || !musicEnabled || elapsed >= TOTAL_DURATION) return;
-
-                const chord = chords[Math.floor(stepIndex / 4) % chords.length];
-                const freq = chord[stepIndex % 4];
-                stepIndex++;
-
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const noteGain = audioCtx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now);
-
-                // Soft bell-like envelope
-                noteGain.gain.setValueAtTime(0.001, now);
-                noteGain.gain.exponentialRampToValueAtTime(0.28, now + 0.06);
-                noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.6);
-
-                osc.connect(noteGain);
-                noteGain.connect(musicGainNode);
-
-                osc.start(now);
-                osc.stop(now + 1.65);
-            }
-
-            playPluckNote();
-            musicInterval = setInterval(playPluckNote, 550);
-        }
-
-        // =========================================================
-        // SPEECH SYNTHESIS: EXPLAINER VOICEOVER ENGINE
-        // =========================================================
-        function speakText(text) {
-            if (!voiceEnabled || !('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-
-            const utter = new SpeechSynthesisUtterance(text);
-            const voices = window.speechSynthesis.getVoices();
-            // Prefer Indian English or clear female/warm voice if available
-            const preferred = voices.find(v => v.lang.includes('en-IN')) ||
-                              voices.find(v => v.name.includes('Google') && v.lang.startsWith('en')) ||
-                              voices.find(v => v.lang.startsWith('en'));
-            if (preferred) utter.voice = preferred;
-
-            // Scale voice rate smoothly with animation speed
-            utter.rate = Math.min(1.85, Math.max(0.75, 1.02 * speedMultiplier));
-            utter.pitch = 1.02;
-            utter.volume = 1.0;
-
-            window.speechSynthesis.speak(utter);
-        }
-
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-        }
-
-        function triggerVoiceCues(t) {
-            if (!voiceEnabled) return;
-
-            if (t < INTRO_DURATION) {
-                if (lastSpokenCue !== -1) {
-                    lastSpokenCue = -1;
-                    speakText("Welcome to Suman Jewellers Golden Rose Magic Scheme. See how eleven monthly installments build your twenty-two karat gold.");
-                }
-            } else if (t >= INTRO_DURATION && t < SUMMARY_START) {
-                const idx = Math.min(goldData.length - 1, Math.floor((t - INTRO_DURATION) / ROW_INTERVAL));
-                if (lastSpokenCue !== idx) {
-                    lastSpokenCue = idx;
-                    speakText(goldData[idx].voice);
-                }
-            } else if (t >= SUMMARY_START) {
-                if (lastSpokenCue !== 11) {
-                    lastSpokenCue = 11;
-                    speakText("In eleven months, your total principal of one lakh ten thousand rupees secures seven point nine eight two eight grams of twenty-two karat gold, at an average rate of one lakh thirty-seven thousand seven hundred ninety-six rupees.");
-                }
+            if (!musicScheduler) {
+                startMusicLoop();
             }
         }
 
-        // =========================================================
-        // CANVAS RENDERING HELPERS
-        // =========================================================
-        function formatINR(num) {
-            return num.toLocaleString('en-IN');
+        function playMusicalNote(freq, duration, volume, type = 'triangle') {
+            if (!audioCtx || !musicEnabled || !isPlaying) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(masterMusicGain);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.05);
         }
 
-        function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
-            ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
-            ctx.closePath();
-            if (fill) {
-                ctx.fillStyle = fill;
-                ctx.fill();
-            }
-            if (stroke) {
-                ctx.strokeStyle = stroke;
-                ctx.stroke();
-            }
-        }
-
-        // Main 1080 x 1920 Suman Jewellers Branded Render Loop
-        function drawFrame(t) {
-            const W = canvas.width;
-            const H = canvas.height;
-
-            // 1. Luxury Deep Slate Background
-            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-            bgGrad.addColorStop(0, '#090d16');
-            bgGrad.addColorStop(0.5, '#0f172a');
-            bgGrad.addColorStop(1, '#090d16');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, W, H);
-
-            // Top Royal Gold Halo
-            const glow = ctx.createRadialGradient(W / 2, 180, 40, W / 2, 180, 620);
-            glow.addColorStop(0, 'rgba(251, 191, 36, 0.16)');
-            glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, W, H);
-
-            // 2. Suman Jewellers Brand Header
-            const headerAlpha = Math.min(1, t / 0.8);
-            ctx.save();
-            ctx.globalAlpha = headerAlpha;
-
-            // Circular White Logo Badge
-            const logoRadius = 46;
-            const logoCenterX = W / 2;
-            const logoCenterY = 92;
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(logoCenterX, logoCenterY, logoRadius, 0, Math.PI * 2);
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = '#fbbf24';
-            ctx.stroke();
-            ctx.clip();
-
-            if (logoLoaded) {
-                ctx.drawImage(brandLogo, logoCenterX - 38, logoCenterY - 38, 76, 76);
-            } else {
-                ctx.fillStyle = '#800020';
-                ctx.font = '900 32px "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('SJ', logoCenterX, logoCenterY + 11);
-            }
-            ctx.restore();
-
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = '800 26px "Segoe UI", sans-serif';
-            ctx.fillText('SUMAN JEWELLERS • SINCE 1996', W / 2, 172);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 46px "Segoe UI", sans-serif';
-            ctx.fillText('GOLDEN ROSE MAGIC (GRMS)', W / 2, 224);
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = '600 25px "Segoe UI", sans-serif';
-            ctx.fillText('11-Month 22K Gold Accumulation & Average Rate Chart', W / 2, 262);
-            ctx.restore();
-
-            // 3. Dynamic Live Explainer Banner (with animated voice wave bars)
-            let bannerTitle = "GRMS 11-Month Gold Passbook";
-            let bannerSub = "Monthly installment locks 22K Gold weight at live showroom rate";
-            let activeRowIndex = -1;
-
-            if (t >= INTRO_DURATION && t < SUMMARY_START) {
-                activeRowIndex = Math.min(goldData.length - 1, Math.floor((t - INTRO_DURATION) / ROW_INTERVAL));
-                const item = goldData[activeRowIndex];
-                bannerTitle = `Month ${item.step} of 11  •  Total Gold: ${item.totalWt.toFixed(4)} gm`;
-                bannerSub = item.note;
-            } else if (t >= SUMMARY_START) {
-                activeRowIndex = goldData.length - 1;
-                bannerTitle = "11-Month Average 22K Rate: ₹1,37,796 / 10g";
-                bannerSub = "Total Principal ₹1,10,000 → 7.9828 gm 22K Gold Accumulated!";
-            }
-
-            roundRect(ctx, 50, 292, W - 100, 126, 18, 'rgba(128, 0, 32, 0.35)', 'rgba(251, 191, 36, 0.55)');
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 28px "Segoe UI", sans-serif';
-            ctx.fillText(bannerTitle, 82, 342);
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = '500 25px "Segoe UI", sans-serif';
-            ctx.fillText(bannerSub, 82, 388);
-
-            // Animated Audio Equalizer Bars in Banner Corner when playing
-            if (t < TOTAL_DURATION && (voiceEnabled || musicEnabled)) {
-                for (let b = 0; b < 4; b++) {
-                    const barH = 12 + Math.abs(Math.sin(t * 9 + b * 1.4)) * 22;
-                    roundRect(ctx, W - 125 + b * 11, 338 - barH / 2, 6, barH, 3, '#fbbf24', null);
-                }
-            }
-
-            // 4. Table Headers
-            const tableX = 50;
-            const tableY = 445;
-            const tableW = W - 100;
-            const rowH = 72;
-
-            const cols = [
-                { label: 'M#',          x: tableX + 45 },
-                { label: 'Gold 22K/10g',x: tableX + 200 },
-                { label: 'Amt.',        x: tableX + 385 },
-                { label: 'Total Amt.',  x: tableX + 555 },
-                { label: 'Gold Wt.',    x: tableX + 730 },
-                { label: 'Total Wt.',   x: tableX + 900 }
+        function startMusicLoop() {
+            const progression = [
+                { bass: 174.61, notes: [349.23, 440.00, 523.25, 659.25] }, // F Major7
+                { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88] }, // C Major7
+                { bass: 146.83, notes: [293.66, 349.23, 440.00, 523.25] }, // D Minor7
+                { bass: 116.54, notes: [233.08, 293.66, 349.23, 440.00] }  // Bb Major7
             ];
 
-            roundRect(ctx, tableX, tableY, tableW, 64, 12, '#1e293b', 'rgba(251, 191, 36, 0.3)');
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 24px "Segoe UI", sans-serif';
-            ctx.textAlign = 'center';
-            cols.forEach(c => ctx.fillText(c.label, c.x, tableY + 41));
-
-            // 5. Animated Table Rows
-            goldData.forEach((row, idx) => {
-                const rowStartTime = INTRO_DURATION + idx * ROW_INTERVAL;
-                if (t < rowStartTime) return;
-
-                const progress = Math.min(1, (t - rowStartTime) / 0.35);
-                const ease = 1 - Math.pow(1 - progress, 3);
-                const y = tableY + 74 + idx * rowH;
-                const isCurrent = (idx === activeRowIndex && t < SUMMARY_START);
-                const isHighlightDip = (row.rate === 114250 || row.rate === 134550);
-
-                ctx.save();
-                ctx.globalAlpha = ease;
-                ctx.translate(0, (1 - ease) * 16);
-
-                let rowBg = idx % 2 === 0 ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.02)';
-                let rowStroke = 'rgba(255, 255, 255, 0.07)';
-
-                if (isCurrent) {
-                    rowBg = 'rgba(251, 191, 36, 0.22)';
-                    rowStroke = '#fbbf24';
-                } else if (isHighlightDip && t >= SUMMARY_START) {
-                    rowBg = 'rgba(16, 185, 129, 0.16)';
-                    rowStroke = 'rgba(16, 185, 129, 0.45)';
-                }
-
-                roundRect(ctx, tableX, y, tableW, rowH - 7, 10, rowBg, rowStroke);
-
-                ctx.font = isCurrent ? 'bold 25px "Segoe UI", sans-serif' : '600 24px "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
-
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText(row.step, cols[0].x, y + 41);
-
-                ctx.fillStyle = isHighlightDip ? '#34d399' : '#fef3c7';
-                ctx.fillText(formatINR(row.rate), cols[1].x, y + 41);
-
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillText(formatINR(row.amt), cols[2].x, y + 41);
-
-                ctx.fillStyle = '#cbd5e1';
-                ctx.fillText(formatINR(row.totalAmt), cols[3].x, y + 41);
-
-                ctx.fillStyle = isHighlightDip ? '#34d399' : '#ffffff';
-                ctx.fillText(row.wt.toFixed(4), cols[4].x, y + 41);
-
-                roundRect(ctx, cols[5].x - 75, y + 9, 150, 46, 8, 'rgba(251, 191, 36, 0.16)', null);
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 24px "Segoe UI", sans-serif';
-                ctx.fillText(row.totalWt.toFixed(4) + 'g', cols[5].x, y + 41);
-
-                ctx.restore();
-            });
-
-            // 6. Summary & Valuation Card
-            if (t >= SUMMARY_START) {
-                const sumProgress = Math.min(1, (t - SUMMARY_START) / 0.6);
-                const easeSum = 1 - Math.pow(1 - sumProgress, 3);
-                const cardY = 1335;
-
-                ctx.save();
-                ctx.globalAlpha = easeSum;
-                ctx.translate(0, (1 - easeSum) * 28);
-
-                roundRect(ctx, 50, cardY, W - 100, 445, 24, '#1e293b', '#fbbf24');
-
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = '800 30px "Segoe UI", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('GRMS MATURITY & AVERAGE SUMMARY', W / 2, cardY + 52);
-
-                ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(90, cardY + 74);
-                ctx.lineTo(W - 90, cardY + 74);
-                ctx.stroke();
-
-                const metricY = cardY + 135;
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Total Principal', 230, metricY);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('₹1,10,000', 230, metricY + 48);
-
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Average 22K Rate', 540, metricY);
-                ctx.fillStyle = '#38bdf8';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('₹1,37,796', 540, metricY + 48);
-
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 23px "Segoe UI", sans-serif';
-                ctx.fillText('Total 22K Gold', 850, metricY);
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 36px "Segoe UI", sans-serif';
-                ctx.fillText('7.9828 gm', 850, metricY + 48);
-
-                const rateVal = parseFloat(currentRateInput.value);
-                const hasRate = !isNaN(rateVal) && rateVal > 0;
-                const currentValuation = hasRate ? Math.round((rateVal / 10) * SUMMARY_TOTAL_WT) : null;
-                const profit = hasRate ? (currentValuation - SUMMARY_TOTAL_AMT) : null;
-
-                roundRect(ctx, 90, cardY + 220, W - 180, 155, 16, 'rgba(9, 13, 22, 0.8)', 'rgba(251, 191, 36, 0.25)');
-
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = '600 25px "Segoe UI", sans-serif';
-                ctx.fillText('Current 22K Rate (10g):', 125, cardY + 278);
-
-                ctx.textAlign = 'right';
-                ctx.fillStyle = '#fef3c7';
-                ctx.font = 'bold 29px "Segoe UI", sans-serif';
-                ctx.fillText(hasRate ? `₹${formatINR(rateVal)}` : '—', W - 125, cardY + 278);
-
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 28px "Segoe UI", sans-serif';
-                ctx.fillText('Current Gold Value (Amt.):', 125, cardY + 340);
-
-                ctx.textAlign = 'right';
-                if (hasRate) {
-                    const sign = profit >= 0 ? '+' : '';
-                    ctx.fillStyle = profit >= 0 ? '#34d399' : '#f87171';
-                    ctx.font = 'bold 31px "Segoe UI", sans-serif';
-                    ctx.fillText(`₹${formatINR(currentValuation)} (${sign}₹${formatINR(profit)})`, W - 125, cardY + 340);
-                } else {
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.fillText('—', W - 125, cardY + 340);
-                }
-
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '600 21px "Segoe UI", sans-serif';
-                ctx.fillText('Pure 22K BIS Hallmarked Jewellery  •  Suman Jewellers', W / 2, cardY + 418);
-
-                ctx.restore();
-            }
-
-            // 7. Bottom Brand Watermark & Progress Bar
-            ctx.textAlign = 'center';
-            ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
-            ctx.font = '600 22px "Segoe UI", sans-serif';
-            ctx.fillText('Suman Jewellers  •  Golden Rose Magic Scheme (GRMS)', W / 2, H - 36);
-
-            const progressRatio = Math.min(1, t / TOTAL_DURATION);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-            ctx.fillRect(0, H - 14, W, 14);
-            ctx.fillStyle = '#fbbf24';
-            ctx.fillRect(0, H - 14, W * progressRatio, 14);
-        }
-
-        // Animation Frame Loop
-        function tick(timestamp) {
-            if (!lastTimestamp) lastTimestamp = timestamp;
-            const dt = (timestamp - lastTimestamp) / 1000;
-            lastTimestamp = timestamp;
-
-            elapsed += dt * speedMultiplier;
-
-            if (elapsed >= TOTAL_DURATION) {
-                elapsed = TOTAL_DURATION;
-                drawFrame(elapsed);
-
-                if (isRecording) {
-                    stopRecording();
-                }
-            } else {
-                drawFrame(elapsed);
-                triggerVoiceCues(elapsed);
-            }
-
-            requestAnimationFrame(tick);
-        }
-
-        // Audio Toggles
-        toggleVoiceBtn.addEventListener('click', () => {
-            voiceEnabled = !voiceEnabled;
-            toggleVoiceBtn.classList.toggle('active', voiceEnabled);
-            toggleVoiceBtn.textContent = voiceEnabled ? '🗣️ Voiceover: ON' : '🔇 Voiceover: OFF';
-            if (!voiceEnabled && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-        });
-
-        toggleMusicBtn.addEventListener('click', () => {
-            musicEnabled = !musicEnabled;
-            toggleMusicBtn.classList.toggle('active', musicEnabled);
-            toggleMusicBtn.textContent = musicEnabled ? '🎵 Music: ON' : '🔇 Music: OFF';
-            if (musicGainNode && audioCtx) {
-                musicGainNode.gain.setValueAtTime(musicEnabled ? 0.14 : 0, audioCtx.currentTime);
-            }
-        });
-
-        // Speed Buttons
-        speedBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                if (isRecording) return;
-                speedBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                speedMultiplier = parseFloat(btn.dataset.speed);
-                statusText.textContent = `Speed set to ${speedMultiplier}x`;
-            });
-        });
-
-        // Start / Replay Button (Unlocks Web Audio & Speech)
-        replayBtn.addEventListener('click', () => {
-            if (isRecording) return;
-            initAudioEngine();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            lastSpokenCue = -2;
-            elapsed = 0;
-            lastTimestamp = performance.now();
-            statusText.textContent = `Playing with Voice & Music at ${speedMultiplier}x speed...`;
-        });
-
-        // Live Current Rate Update
-        currentRateInput.addEventListener('input', () => {
-            drawFrame(elapsed);
-        });
-
-        // Record & Download Video (Combines 1080x1920 Canvas Stream + Ambient Music Audio Stream)
-        recordBtn.addEventListener('click', () => {
-            if (isRecording) return;
-
-            initAudioEngine();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            lastSpokenCue = -2;
-
-            const canvasStream = canvas.captureStream(60);
-            const combinedTracks = [...canvasStream.getVideoTracks()];
-
-            // Attach synthesized luxury music track to the video recording
-            if (musicEnabled && audioDestNode && audioDestNode.stream) {
-                const audioTracks = audioDestNode.stream.getAudioTracks();
-                if (audioTracks.length > 0) {
-                    combinedTracks.push(audioTracks[0]);
-                }
-            }
-
-            const finalStream = new MediaStream(combinedTracks);
-
-            let mimeType = 'video/mp4;codecs=avc1';
-            let fileExt = 'mp4';
-
-            if (!MediaRecorder.isTypeSupported(mimeType)) {
-                mimeType = 'video/webm;codecs=vp9,opus';
-                fileExt = 'webm';
-            }
-            if (!MediaRecorder.isTypeSupported(mimeType)) {
-                mimeType = 'video/webm';
-                fileExt = 'webm';
-            }
-
-            try {
-                mediaRecorder = new MediaRecorder(finalStream, {
-                    mimeType: mimeType,
-                    videoBitsPerSecond: 8000000
-                });
-            } catch (e) {
-                mediaRecorder = new MediaRecorder(finalStream);
-                fileExt = 'webm';
-            }
-
-            recordedChunks = [];
-            mediaRecorder.ondataavailable = (event) => {
-                if (event.data.size > 0) {
-                    recordedChunks.push(event.data);
-                }
-            };
-
-            mediaRecorder.onstop = () => {
-                const blob = new Blob(recordedChunks, { type: mimeType });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `Suman_Jewellers_GRMS_${speedMultiplier}x.${fileExt}`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-                isRecording = false;
-                recordBtn.disabled = false;
-                replayBtn.disabled = false;
-                statusText.textContent = `✅ Downloaded Suman_Jewellers_GRMS_${speedMultiplier}x.${fileExt}`;
-            };
-
-            isRecording = true;
-            recordBtn.disabled = true;
-            replayBtn.disabled = true;
-            elapsed = 0;
-            lastTimestamp = performance.now();
-            mediaRecorder.start();
-
-            const estSeconds = Math.ceil(TOTAL_DURATION / speedMultiplier);
-            statusText.textContent = `🔴 Recording 9:16 Video + Audio at ${speedMultiplier}x (~${estSeconds}s)...`;
-        });
-
-        function stopRecording() {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-            }
-        }
-
-        requestAnimationFrame(tick);
-    </script>
-</body>
-</html>
+            musicScheduler = setInterval(() => {
